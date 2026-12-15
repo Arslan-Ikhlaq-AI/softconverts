@@ -1,0 +1,807 @@
+@theme inline {
+    --color-site: var(--site-bg);
+    --color-site-soft: var(--site-bg-soft);
+    --color-site-line: var(--site-line);
+    --color-site-heading: var(--site-heading);
+    --color-site-text: var(--site-text);
+    --color-site-accent: var(--site-accent);
+    --color-site-accent-text: var(--site-accent-text);
+    --color-site-on-accent: var(--site-on-accent);
+    --color-site-highlight: var(--site-highlight);
+    --color-site-deep: var(--site-deep);
+    --color-site-deep-raised: var(--site-deep-raised);
+    --color-site-deep-line: var(--site-deep-line);
+    --color-site-on-deep: var(--site-on-deep);
+    --color-site-on-deep-muted: var(--site-on-deep-muted);
+    --color-site-on-deep-accent: var(--site-on-deep-accent);
+    --color-site-on-deep-line: var(--site-on-deep-line);
+    --radius-site-card: var(--site-radius-card);
+    --radius-site-media: var(--site-radius-media);
+    --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* In a layer so Tailwind utilities can still override any of these. */
+@layer components {
+    html:has(.site) {
+        scroll-padding-top: 96px;
+    }
+
+    /* Smooth for links within a page. A page change must jump to the top at
+       once, or the travelling project image lands in the wrong place. */
+    html:has(.site):not(:active-view-transition) {
+        scroll-behavior: smooth;
+    }
+
+    .site {
+        color-scheme: light;
+        background: var(--site-bg);
+        color: var(--site-text);
+        font-family: var(--site-font);
+        line-height: 1.7;
+        overflow-x: clip;
+    }
+
+    .site ::selection {
+        background: var(--site-accent);
+        color: var(--site-on-accent);
+    }
+
+    .site :focus-visible {
+        outline: 3px solid var(--site-accent);
+        outline-offset: 3px;
+    }
+
+    .site-title {
+        color: var(--site-heading);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        text-wrap: balance;
+    }
+
+    /* Title words in gold metal */
+    .site-gold .site-word > span {
+        margin-bottom: -0.15em;
+        padding-bottom: 0.15em;
+        background:
+            linear-gradient(
+                    105deg,
+                    transparent 42%,
+                    rgb(255 255 255 / 0.85) 50%,
+                    transparent 58%
+                )
+                130% 0 / 280% 100% no-repeat,
+            linear-gradient(
+                180deg,
+                #f6e3b6 18%,
+                var(--site-highlight) 55%,
+                #b4853c 92%
+            );
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Now and then a light passes over the gold words of the page title */
+    .site h1 .site-gold .site-word > span {
+        animation:
+            site-word-up 1.1s var(--ease-site) calc(80ms + var(--i) * 60ms)
+                backwards,
+            site-sheen 8s calc(1.8s + var(--i) * 60ms) ease-in-out infinite;
+    }
+
+    @keyframes site-sheen {
+        22%,
+        to {
+            background-position:
+                -30% 0,
+                0 0;
+        }
+    }
+
+    /* ---------- Buttons: a pill that fills from the left while the arrow turns ---------- */
+    .site-btn {
+        --btn-bg: var(--site-heading);
+        --btn-fg: var(--site-bg);
+        --btn-border: var(--site-heading);
+        --btn-fill: var(--site-highlight);
+        --btn-fg-hover: var(--site-heading);
+
+        position: relative;
+        z-index: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        overflow: hidden;
+        padding: 13px 22px;
+        border: 2px solid var(--btn-border);
+        border-radius: var(--site-radius-button);
+        background: var(--btn-bg);
+        color: var(--btn-fg);
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.3s ease-in-out;
+    }
+
+    .site-btn::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--btn-fill);
+        transform: translateX(-101%);
+        transition: transform 0.35s ease-in-out;
+    }
+
+    .site-btn svg {
+        width: 19px;
+        height: 19px;
+        flex: none;
+        stroke-width: 2.6;
+        transition: rotate 0.3s ease-in-out;
+    }
+
+    .site-btn:hover,
+    .site-btn:focus-visible {
+        color: var(--btn-fg-hover);
+    }
+
+    .site-btn:hover::after,
+    .site-btn:focus-visible::after {
+        transform: none;
+    }
+
+    .site-btn:hover svg,
+    .site-btn:focus-visible svg {
+        rotate: 45deg;
+    }
+
+    .site-btn:disabled {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+    .site-btn-outline {
+        --btn-bg: transparent;
+        --btn-fg: var(--site-heading);
+        --btn-border: var(--site-heading);
+        --btn-fill: var(--site-heading);
+        --btn-fg-hover: var(--site-bg);
+    }
+
+    .site-btn-light {
+        --btn-bg: var(--site-bg);
+        --btn-fg: var(--site-heading);
+        --btn-border: var(--site-bg);
+    }
+
+    .site-btn-gold {
+        --btn-bg: linear-gradient(180deg, #efd598, #cfa44f) border-box;
+        --btn-fg: var(--site-heading);
+        --btn-border: transparent;
+        --btn-fill: var(--site-bg);
+    }
+
+    /* An outline for dark sections */
+    .site-btn-ghost {
+        --btn-bg: transparent;
+        --btn-fg: var(--site-on-deep);
+        --btn-border: rgb(255 255 255 / 0.28);
+        --btn-fill: var(--site-bg);
+    }
+
+    .site-btn-sm {
+        padding: 9px 18px;
+        font-size: 15px;
+    }
+
+    /* ---------- Cursor ---------- */
+    .site-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        width: 10px;
+        height: 10px;
+        margin: -5px 0 0 -5px;
+        border-radius: 999px;
+        background: var(--site-accent);
+        color: var(--site-on-accent);
+        font-size: 14px;
+        font-weight: 600;
+        pointer-events: none;
+        opacity: 0;
+        transition:
+            width 0.3s var(--ease-site),
+            height 0.3s var(--ease-site),
+            margin 0.3s var(--ease-site),
+            background-color 0.3s,
+            opacity 0.2s;
+    }
+
+    .site-cursor[data-mode='dot'],
+    .site-cursor[data-mode='link'],
+    .site-cursor[data-mode='view'] {
+        opacity: 1;
+    }
+
+    .site-cursor[data-mode='link'] {
+        width: 46px;
+        height: 46px;
+        margin: -23px 0 0 -23px;
+        background: color-mix(in srgb, var(--site-accent) 22%, transparent);
+    }
+
+    .site-cursor[data-mode='view'] {
+        width: 92px;
+        height: 92px;
+        margin: -46px 0 0 -46px;
+    }
+
+    .site-cursor span {
+        opacity: 0;
+        transition: opacity 0.15s;
+    }
+
+    .site-cursor[data-mode='view'] span {
+        opacity: 1;
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    .site-reveal {
+        opacity: 0;
+        translate: 0 24px;
+        transition:
+            opacity 1.1s var(--ease-site) var(--reveal-delay, 0ms),
+            translate 1.1s var(--ease-site) var(--reveal-delay, 0ms);
+    }
+
+    .site-reveal[data-shown='true'] {
+        opacity: 1;
+        translate: none;
+    }
+
+    /* Each word waits below its own line, then slides up */
+    .site-word {
+        display: inline-block;
+        clip-path: inset(-0.2em -0.15em -0.2em);
+    }
+
+    .site-word > span {
+        display: inline-block;
+        translate: 0 140%;
+        transition: translate 1.1s var(--ease-site) calc(var(--i) * 60ms);
+    }
+
+    [data-shown='true'] .site-word > span {
+        translate: none;
+    }
+
+    /* The page title never waits for a scroll, so it always comes first */
+    .site h1 .site-word > span {
+        translate: none;
+        animation: site-word-up 1.1s var(--ease-site)
+            calc(80ms + var(--i) * 60ms) backwards;
+    }
+
+    @keyframes site-word-up {
+        from {
+            translate: 0 140%;
+        }
+    }
+
+    /* Project covers open like a curtain */
+    .site-curtain {
+        clip-path: inset(16% 9% round var(--site-radius-card));
+        transition: clip-path 1.5s var(--ease-site);
+    }
+
+    [data-shown='true'] .site-curtain {
+        clip-path: inset(0 round var(--site-radius-card));
+    }
+
+    .site-pop {
+        opacity: 0;
+        scale: 0.8;
+        transition:
+            opacity 0.7s calc(250ms + var(--i) * 90ms),
+            scale 0.9s var(--ease-site) calc(250ms + var(--i) * 90ms);
+    }
+
+    [data-shown='true'] .site-pop {
+        opacity: 1;
+        scale: 1;
+    }
+
+    /* ---------- Logo: the two parts slide together and lock ---------- */
+    .site-logo path {
+        animation: site-join 1.1s var(--ease-site) both;
+    }
+
+    .site-logo path:first-child {
+        --join-from: -9px, -5.2px;
+    }
+
+    .site-logo path:last-child {
+        --join-from: 9px, 5.2px;
+    }
+
+    @keyframes site-join {
+        from {
+            opacity: 0;
+            transform: translate(var(--join-from));
+        }
+    }
+
+    a:hover > .site-logo path {
+        animation-name: site-join-again;
+    }
+
+    @keyframes site-join-again {
+        from {
+            transform: translate(var(--join-from));
+        }
+    }
+
+    /* ---------- Circuit lines ---------- */
+    .site-trace {
+        stroke-dasharray: 1;
+        animation: site-trace-draw 1.8s calc(var(--i) * 70ms) var(--ease-site)
+            both;
+    }
+
+    @keyframes site-trace-draw {
+        from {
+            stroke-dashoffset: 1;
+        }
+    }
+
+    /* A light that runs along the line, then rests until its next turn */
+    .site-trace-light {
+        stroke-dasharray: var(--size) 4000px;
+        stroke-dashoffset: var(--size);
+        animation: site-trace-run var(--cycle) var(--wait) linear infinite;
+    }
+
+    @keyframes site-trace-run {
+        to {
+            stroke-dashoffset: calc(var(--size) - var(--far));
+        }
+    }
+
+    /* The end of a line glows as the light reaches it */
+    .site-trace-glow {
+        opacity: 0;
+        animation: site-trace-glow var(--cycle) var(--arrives) ease-out infinite;
+    }
+
+    @keyframes site-trace-glow {
+        4% {
+            opacity: 1;
+        }
+
+        28%,
+        to {
+            opacity: 0;
+        }
+    }
+
+    .site-rise {
+        animation: site-rise 1.1s var(--rise-delay, 0ms) var(--ease-site) both;
+    }
+
+    @keyframes site-rise {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+    }
+
+    .site-tab-progress {
+        transform-origin: left;
+        animation: site-progress var(--tab-time) linear forwards;
+    }
+
+    @keyframes site-progress {
+        from {
+            transform: scaleX(0);
+        }
+    }
+
+    /* ---------- Cards that stack while scrolling ---------- */
+    .site-stack-card {
+        --covered: 0;
+        --depth: 0;
+        transform: scale(calc(1 - var(--depth) * 0.028));
+        transform-origin: top center;
+        will-change: transform;
+    }
+
+    .site-stack-bar {
+        opacity: calc((var(--covered) - 0.72) * 4);
+    }
+
+    .site-stack-body {
+        opacity: calc(1 - (var(--covered) - 0.55) * 3);
+    }
+
+    /* A short light that travels along a line */
+    .site-light {
+        stroke-dasharray: 0.14 1.2;
+        stroke-dashoffset: 0.14;
+        animation: site-light 3.6s calc(var(--i) * 0.45s) var(--ease-in-out)
+            infinite;
+    }
+
+    @keyframes site-light {
+        60%,
+        to {
+            stroke-dashoffset: -1.02;
+        }
+    }
+
+    /* ---------- Expertise: a picture that gives way to its details ---------- */
+    .site-tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: var(--site-radius-card);
+        background: var(--site-deep);
+        box-shadow:
+            0 30px 60px -34px rgb(0 0 0 / 0.6),
+            inset 0 0 0 1px var(--site-deep-line);
+    }
+
+    .site-tile-picture {
+        height: 250px;
+        mask-image: linear-gradient(#000 62%, transparent);
+    }
+
+    .site-tile-text {
+        position: relative;
+        padding: 4px 28px 32px;
+    }
+
+    .site-blink {
+        animation: site-blink 2.6s calc(var(--i) * -0.37s) steps(1) infinite;
+    }
+
+    @keyframes site-blink {
+        55% {
+            opacity: 0.18;
+        }
+
+        70% {
+            opacity: 1;
+        }
+
+        85% {
+            opacity: 0.35;
+        }
+    }
+
+    @media (hover: hover) and (min-width: 1024px) {
+        .site-tile {
+            justify-content: flex-end;
+            height: 460px;
+        }
+
+        .site-tile-picture {
+            position: absolute;
+            inset: 0;
+            height: auto;
+            mask-image: linear-gradient(#000 45%, rgb(0 0 0 / 0.12) 88%);
+            transition:
+                opacity 0.6s var(--ease-site),
+                scale 1s var(--ease-site);
+        }
+
+        .site-tile-text {
+            padding: 36px;
+        }
+
+        .site-tile-more {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition:
+                grid-template-rows 0.6s var(--ease-site),
+                opacity 0.4s;
+        }
+
+        .site-tile-more > div {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .site-tile:is(:hover, :focus-within, :target) {
+            .site-tile-picture {
+                opacity: 0.22;
+                scale: 1.07;
+            }
+
+            .site-tile-more {
+                grid-template-rows: 1fr;
+                opacity: 1;
+            }
+        }
+    }
+
+    /* ---------- Showcase ---------- */
+    .site-wipe {
+        animation: site-wipe 1.1s var(--ease-site) backwards;
+    }
+
+    .site-wipe img {
+        animation: site-settle 1.5s var(--ease-site) backwards;
+    }
+
+    @keyframes site-wipe {
+        from {
+            clip-path: inset(0 0 0 100% round var(--site-radius-media));
+        }
+
+        to {
+            clip-path: inset(0 round var(--site-radius-media));
+        }
+    }
+
+    @keyframes site-settle {
+        from {
+            transform: scale(1.08);
+        }
+    }
+
+    /* ---------- Process: steps light up with the scroll ---------- */
+    .site-step {
+        --lit: clamp(0, var(--progress, 0) * 4 - var(--i), 1);
+        opacity: calc(0.35 + var(--lit) * 0.65);
+    }
+
+    .site-step-number {
+        background: color-mix(
+            in srgb,
+            var(--site-accent) calc(var(--lit) * 100%),
+            var(--site-deep-raised)
+        );
+    }
+
+    .site-step-line {
+        scale: var(--lit) 1;
+        transform-origin: left;
+    }
+
+    /* ---------- Movement tied to the scroll position ---------- */
+    @supports (animation-timeline: view()) {
+        @media (min-width: 768px) {
+            .site-tilt {
+                perspective: 1500px;
+            }
+
+            .site-tilt > div {
+                transform-origin: 50% 0;
+                animation: site-tilt linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 440px;
+            }
+        }
+
+        .site-parallax {
+            animation: site-parallax linear both;
+            animation-timeline: view();
+        }
+    }
+
+    @keyframes site-tilt {
+        from {
+            transform: rotateX(13deg) scale(0.955);
+        }
+    }
+
+    @keyframes site-parallax {
+        from {
+            transform: translateY(26px);
+        }
+
+        to {
+            transform: translateY(-26px);
+        }
+    }
+
+    /* ---------- FAQ ---------- */
+    .site-faq {
+        interpolate-size: allow-keywords;
+    }
+
+    .site-faq::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+            height 0.35s var(--ease-site),
+            content-visibility 0.35s allow-discrete;
+    }
+
+    .site-faq[open]::details-content {
+        height: auto;
+    }
+
+    .site-field {
+        width: 100%;
+        padding: 14px 22px;
+        border: 1px solid var(--site-line);
+        border-radius: 28px;
+        background: var(--site-bg-soft);
+        color: var(--site-heading);
+        font-size: 16px;
+        transition:
+            border-color 0.2s,
+            background-color 0.2s;
+    }
+
+    .site-field::placeholder {
+        color: #767676;
+    }
+
+    .site-field:focus {
+        border-color: var(--site-accent);
+        background: var(--site-bg);
+        outline: none;
+    }
+
+    .site-field[aria-invalid='true'] {
+        border-color: #c62828;
+    }
+
+    /* One answer out of a few, as a row of pills around hidden radio buttons */
+    .site-choice {
+        position: relative;
+        padding: 9px 18px;
+        border: 1px solid var(--site-line);
+        border-radius: var(--site-radius-button);
+        background: var(--site-bg-soft);
+        color: var(--site-heading);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.4;
+        cursor: pointer;
+        transition:
+            border-color 0.2s,
+            background-color 0.2s,
+            color 0.2s;
+    }
+
+    .site-choice:hover {
+        border-color: var(--site-accent);
+    }
+
+    .site-choice:has(:checked) {
+        border-color: var(--site-heading);
+        background: var(--site-heading);
+        color: var(--site-bg);
+    }
+
+    .site-choice:has(:focus-visible) {
+        outline: 3px solid var(--site-accent);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html:has(.site):not(:active-view-transition) {
+            scroll-behavior: auto;
+        }
+
+        .site *,
+        .site *::before,
+        .site *::after {
+            animation-duration: 0.01ms !important;
+            animation-delay: 0ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            transition-delay: 0ms !important;
+        }
+
+        .site-tab-progress,
+        .site-light,
+        .site-trace-light,
+        .site-trace-glow,
+        .site-blink,
+        .site-tilt > div,
+        .site-parallax {
+            animation: none !important;
+        }
+
+        .site-reveal {
+            opacity: 1;
+            translate: none;
+        }
+
+        .site-cursor {
+            display: none;
+        }
+    }
+}
+
+/*
+ * Sign in pages: the admin panel's form controls in the website's colours.
+ * In the utilities layer, because the controls are styled with utilities.
+ */
+@layer utilities {
+    .site-auth {
+        /* The final names: the root has already worked these out from its own */
+        --color-background: var(--site-deep-raised);
+        --color-foreground: var(--site-on-deep);
+        --color-muted-foreground: var(--site-on-deep-muted);
+        --color-primary: var(--site-highlight);
+        --color-primary-foreground: var(--site-heading);
+        --color-secondary: rgb(255 255 255 / 0.08);
+        --color-secondary-foreground: var(--site-on-deep);
+        --color-accent: rgb(255 255 255 / 0.08);
+        --color-accent-foreground: var(--site-on-deep);
+        --color-border: var(--site-deep-line);
+        --color-input: rgb(255 255 255 / 0.2);
+        --color-ring: var(--site-highlight);
+
+        color: var(--site-on-deep-muted);
+        color-scheme: dark;
+    }
+
+    .site-auth label {
+        color: var(--site-on-deep);
+    }
+
+    .site-auth [data-slot='input'] {
+        height: 50px;
+        padding-left: 20px;
+        border-radius: var(--site-radius-button);
+        background: rgb(255 255 255 / 0.05);
+        color: var(--site-on-deep);
+        font-size: 16px;
+    }
+
+    /* The browser paints saved logins blue, so cover that with our own colour */
+    .site-auth [data-slot='input']:autofill {
+        box-shadow: inset 0 0 0 60px #2a2826;
+        -webkit-text-fill-color: var(--site-on-deep);
+    }
+
+    .site-auth [data-slot='input'] + button {
+        right: 8px;
+    }
+
+    .site-auth [data-slot='button'] {
+        height: 50px;
+        border-radius: var(--site-radius-button);
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .site-auth [data-slot='button'].bg-primary {
+        background: linear-gradient(180deg, #efd598, #cfa44f);
+        transition: filter 0.3s;
+    }
+
+    .site-auth [data-slot='button'].bg-primary:hover {
+        filter: brightness(1.1);
+    }
+}
+
+/* Moving between pages: the project image morphs, the rest cross-fades */
+::view-transition-group(*) {
+    animation-duration: 0.7s;
+    animation-timing-function: var(--ease-site);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
