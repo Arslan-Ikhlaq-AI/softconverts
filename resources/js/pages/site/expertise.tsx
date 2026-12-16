@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowRight, Bird, Building2, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Contact from '@/components/site/contact';
@@ -140,13 +140,6 @@ function Articles() {
 export default function Expertise() {
     return (
         <>
-            <Head title="Expertise">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="Strategy, design, development, growth, artificial intelligence and managed services from one team, on platforms such as Laravel, React, Flutter, Shopify and WordPress."
-                />
-            </Head>
             <PageIntro
                 page="Expertise"
                 title="From first idea to *everyday use*"

@@ -8,14 +8,14 @@ import { projects } from '@/data/site';
 import { cn } from '@/lib/utils';
 import { show } from '@/routes/work';
 
-const tints = [
+export const tints = [
     'color-mix(in srgb, var(--site-accent) 13%, var(--site-bg))',
     'color-mix(in srgb, var(--site-deep) 13%, var(--site-bg))',
     'color-mix(in srgb, var(--site-highlight) 24%, var(--site-bg))',
     'color-mix(in srgb, var(--site-accent) 13%, var(--site-bg))',
 ];
 
-function ProjectCard({
+export function ProjectCard({
     project,
     tint,
     wide = false,
@@ -66,7 +66,7 @@ function ProjectCard({
                 </h3>
                 <p className="mt-3">{project.summary}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">
-                    {project.stack.map((name) => (
+                    {[project.industry, project.region].map((name) => (
                         <li
                             key={name}
                             className="rounded-full border border-site-line px-3.5 py-1 text-sm text-site-heading"

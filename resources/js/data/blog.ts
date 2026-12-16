@@ -1,5 +1,6 @@
+import content from '@/data/content.json';
 import type { Shot } from '@/data/site';
-import { estateCamp, sds } from '@/data/site';
+import { estateCamp, poultry, sds } from '@/data/site';
 
 export type PostSection = {
     heading?: string;
@@ -9,32 +10,196 @@ export type PostSection = {
     shot?: Shot;
 };
 
-export type Post = {
-    /** Also listed in routes/web.php, which decides which articles open. */
-    slug: string;
-    title: string;
+export type Post = (typeof content.posts)[number] & {
     /** The end of the title, shown in gold. */
     accent: string;
-    summary: string;
-    topic: string;
     /** The screen on its card in the list. */
     cover: Shot;
-    /** Year, month and day. */
-    date: string;
     sections: PostSection[];
 };
 
-/** The newest article comes first and gets the large card. */
-export const posts: Post[] = [
-    {
-        slug: 'when-a-spreadsheet-is-no-longer-enough',
-        title: 'When a spreadsheet is no longer enough',
+/**
+ * The picture and text of each article. Its title, summary, topic and date are
+ * in content.json, which the server also reads for routes and search engines.
+ */
+const articles: Record<string, Pick<Post, 'accent' | 'cover' | 'sections'>> = {
+    'take-orders-on-whatsapp': {
+        accent: 'without losing any',
+        cover: poultry.gallery[0],
+        sections: [
+            {
+                paragraphs: [
+                    'For many suppliers the order book is a chat. Customers like it, because a message takes ten seconds and needs no login. The office pays for it later, when someone scrolls back through the day to work out who ordered what.',
+                    'Asking customers to fill in a form instead rarely works. For Abbasi Poultry Services we left the habit alone and changed what happens to the message.',
+                ],
+            },
+            {
+                heading: 'The number says who is writing',
+                paragraphs: [
+                    'Each sender is recognised by their phone number. A message from a vendor holds the rates of the day. A message from a customer holds an order. Both go straight to the right list.',
+                    'When an unknown number sends an order, a new customer is created and the order waits for someone to check it.',
+                ],
+                shot: poultry.gallery[0],
+            },
+            {
+                heading: 'Never let the system guess',
+                paragraphs: [
+                    'Some messages cannot be read with certainty, such as a quantity without a product. A wrong order costs more than a slow one, so these messages go on a short list for a person. Everything else is already done by the time they open it.',
+                ],
+            },
+            {
+                heading: 'What to prepare',
+                list: [
+                    {
+                        title: 'One number.',
+                        text: 'Orders sent to three different phones cannot be collected in one place.',
+                    },
+                    {
+                        title: 'A message to copy.',
+                        text: 'Give customers an example. Most will follow it, because it is quicker than writing their own.',
+                    },
+                    {
+                        title: 'A list for doubtful messages.',
+                        text: 'Decide who looks at it, and how often.',
+                    },
+                    {
+                        title: 'A way to type an order in.',
+                        text: 'Some customers will always call, and their orders belong in the same list.',
+                    },
+                ],
+            },
+            {
+                heading: 'What you gain',
+                paragraphs: [
+                    'An order from WhatsApp now looks like any other order. It has a customer, a driver, an amount and a status, so the evening starts with a list instead of a search.',
+                ],
+                shot: poultry.steps![1].shot,
+            },
+            {
+                heading: 'When to leave it as it is',
+                paragraphs: [
+                    'This works when customers order the same few things again and again. If every order needs a discussion, keep talking to people and record what you agreed.',
+                ],
+            },
+        ],
+    },
+    'who-should-see-what': {
+        accent: 'in your system',
+        cover: estateCamp.gallery[2],
+        sections: [
+            {
+                paragraphs: [
+                    'A shared file has one lock. Whoever can open it can read everything, from the price you pay a supplier to the salary of the person at the next desk.',
+                    'Software can do better, but only if someone decides who may open what. That decision belongs to you and not to the developer, and it fits on one page.',
+                ],
+            },
+            {
+                heading: 'Start with jobs, not names',
+                paragraphs: [
+                    'People come and go, while the jobs stay. List the jobs first and write down what each one opens. These are the four in the system we built for Abbasi Poultry Services:',
+                ],
+                list: [
+                    {
+                        title: 'Owner.',
+                        text: 'Everything, including staff logins and the record of who changed what.',
+                    },
+                    {
+                        title: 'Manager.',
+                        text: 'Rates, purchases, orders, drivers, stock, payments and reports.',
+                    },
+                    {
+                        title: 'Cashier.',
+                        text: 'Payments and reports. Customer details can be read but not changed.',
+                    },
+                    {
+                        title: 'Driver.',
+                        text: 'Only their own pickups and deliveries, on a phone.',
+                    },
+                ],
+            },
+            {
+                heading: 'Then ask where',
+                paragraphs: [
+                    'The same job can exist in several places. In EstateCamp an area manager sees the camps given to them, and a camp boss sees only their own. If you have branches, shops or sites, write the place next to the job.',
+                ],
+            },
+            {
+                heading: 'Reading and changing are two questions',
+                paragraphs: [
+                    'Someone may need to see a balance without being able to correct it. Ask both questions for every page. Where a figure can be corrected, let the system note who did it and why.',
+                ],
+            },
+            {
+                heading: 'Include the assistant',
+                paragraphs: [
+                    'An AI assistant needs the same limits as the person using it. ECScout works with the access of whoever is asking, so it cannot show a camp that person could not open.',
+                ],
+                shot: estateCamp.gallery[0],
+            },
+            {
+                heading: 'Start strict',
+                paragraphs: [
+                    'Opening one more page for someone who needs it takes a minute. Closing a page they have already seen is an awkward conversation. When in doubt, begin with less.',
+                ],
+            },
+        ],
+    },
+    'plan-for-two-languages': {
+        accent: 'from the start',
+        cover: poultry.gallery[1],
+        sections: [
+            {
+                paragraphs: [
+                    'EstateCamp works in English and Arabic, and Abbasi Poultry Services in English and Urdu. In both, each person picks a language and the whole app follows.',
+                    'Adding the second language at the end means opening every screen again, because the words are only part of what changes.',
+                ],
+            },
+            {
+                heading: 'The page turns around',
+                paragraphs: [
+                    'Arabic and Urdu are read from right to left, and the layout has to follow. The menu moves to the other side, tables begin on the right, and an arrow that meant “next” now points back.',
+                    'Screens that are built with a start and an end, instead of a left and a right, turn by themselves. This costs little on the first day and a lot after a year.',
+                ],
+                shot: poultry.gallery[1],
+            },
+            {
+                heading: 'Decisions to make early',
+                list: [
+                    {
+                        title: 'Who chooses.',
+                        text: 'The language should belong to the person and not to the company. Two colleagues can then read the same order in two languages.',
+                    },
+                    {
+                        title: 'What stays as written.',
+                        text: 'Names, notes and messages keep the language they were typed in.',
+                    },
+                    {
+                        title: 'Which records use one language.',
+                        text: 'Exported files and the record of changes are easier to compare when they all look the same.',
+                    },
+                    {
+                        title: 'What happens to a missing word.',
+                        text: 'Show the English one until the translation is ready, so that nobody faces an empty button.',
+                    },
+                ],
+            },
+            {
+                heading: 'Let the users read it first',
+                paragraphs: [
+                    'A correct translation can still be the wrong word. A cashier or a driver has their own name for the things they handle every day. Ask them to read the screens before launch, and use the words they use.',
+                ],
+            },
+            {
+                heading: 'When one language is enough',
+                paragraphs: [
+                    'If everyone who will use the system is comfortable in English, start with English. Build the screens so that they can turn, and add the second language when somebody needs it.',
+                ],
+            },
+        ],
+    },
+    'when-a-spreadsheet-is-no-longer-enough': {
         accent: 'no longer enough',
-        summary:
-            'A spreadsheet is a good place to start. These five signs show that the work has outgrown it.',
-        topic: 'Business systems',
         cover: estateCamp.cover,
-        date: '2026-12-15',
         sections: [
             {
                 paragraphs: [
@@ -94,15 +259,9 @@ export const posts: Post[] = [
             },
         ],
     },
-    {
-        slug: 'let-ai-prepare-the-paperwork',
-        title: 'Let AI prepare the paperwork, then check it',
+    'let-ai-prepare-the-paperwork': {
         accent: 'then check it',
-        summary:
-            'How we built ECScout, the assistant in EstateCamp, and why it saves nothing until a person approves it.',
-        topic: 'AI assistants',
         cover: estateCamp.gallery[0],
-        date: '2026-12-15',
         sections: [
             {
                 paragraphs: [
@@ -154,15 +313,9 @@ export const posts: Post[] = [
             },
         ],
     },
-    {
-        slug: 'plan-seo-before-you-build',
-        title: 'Plan your SEO before you build',
+    'plan-seo-before-you-build': {
         accent: 'before you build',
-        summary:
-            'How easily people find your website depends on decisions made while it is being built. These are the ones to make early.',
-        topic: 'SEO',
         cover: sds.cover,
-        date: '2026-12-15',
         sections: [
             {
                 paragraphs: [
@@ -211,15 +364,9 @@ export const posts: Post[] = [
             },
         ],
     },
-    {
-        slug: 'before-you-ask-for-a-quote',
-        title: 'What to write down before you ask for a quote',
+    'before-you-ask-for-a-quote': {
         accent: 'ask for a quote',
-        summary:
-            'You do not need a technical document. One page with these five answers gets you a clearer price and fewer surprises.',
-        topic: 'Planning',
         cover: estateCamp.gallery[3],
-        date: '2026-12-15',
         sections: [
             {
                 paragraphs: [
@@ -272,7 +419,13 @@ export const posts: Post[] = [
             },
         ],
     },
-];
+};
+
+/** The newest article comes first and gets the large card. */
+export const posts: Post[] = content.posts.map((post) => ({
+    ...post,
+    ...articles[post.slug],
+}));
 
 /** The title with its ending marked for gold, as RisingTitle expects it. */
 export const markedTitle = ({ title, accent }: Post) =>

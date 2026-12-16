@@ -1,9 +1,9 @@
-import { Head } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import BrowserFrame from '@/components/site/browser-frame';
 import Contact from '@/components/site/contact';
 import PageIntro from '@/components/site/page-intro';
 import PillLink from '@/components/site/pill-link';
+import ReadyParts from '@/components/site/ready-parts';
 import Reveal from '@/components/site/reveal';
 import RisingTitle from '@/components/site/rising-title';
 import { industries } from '@/data/industries';
@@ -12,13 +12,6 @@ import { show } from '@/routes/work';
 export default function Industries() {
     return (
         <>
-            <Head title="Industries">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="Software and websites for staff accommodation, real estate, food supply and healthcare companies, each with a project you can look at."
-                />
-            </Head>
             <PageIntro
                 page="Industries"
                 title="Built around how *your day works*"
@@ -108,6 +101,7 @@ export default function Industries() {
                 )}
             </div>
 
+            <ReadyParts />
             <Contact />
         </>
     );

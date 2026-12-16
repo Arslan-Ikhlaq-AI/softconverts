@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Enums\EnquiryStatus;
 use App\Models\ProjectEnquiry;
+use App\Support\SiteContent;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -41,6 +42,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'contactEmail' => config('mail.contact_address'),
+            'meta' => SiteContent::meta($request->path()),
             'auth' => [
                 'user' => $request->user(),
             ],

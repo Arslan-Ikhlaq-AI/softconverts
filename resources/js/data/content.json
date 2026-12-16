@@ -1,0 +1,117 @@
+{
+    "pages": {
+        "/": {
+            "title": "System design, software development, SEO and marketing",
+            "description": "SoftConverts designs software systems, builds web and mobile products, and brings customers to them with SEO and marketing. See four projects that are live today."
+        },
+        "/products": {
+            "title": "Products",
+            "description": "Software already at work: EstateCamp for staff accommodation, its AI assistant ECScout, and Abbasi Poultry Services for poultry supply."
+        },
+        "/services": {
+            "title": "Services",
+            "description": "System design, software development, SEO and marketing from one team. See what each service includes, what we need from you and what you get."
+        },
+        "/expertise": {
+            "title": "Expertise",
+            "description": "Strategy, design, development, growth, artificial intelligence and managed services from one team, on platforms such as Laravel, React, Flutter, Shopify and WordPress."
+        },
+        "/industries": {
+            "title": "Industries",
+            "description": "Software and websites for staff accommodation, real estate, food supply and healthcare, and the parts we can bring to your industry."
+        },
+        "/work": {
+            "title": "Work",
+            "description": "Business systems and websites that SoftConverts designed and built, from staff accommodation in the UAE to poultry supply in Pakistan."
+        },
+        "/blog": {
+            "title": "Blog",
+            "description": "Short articles on business software, AI assistants and SEO, written from projects SoftConverts has built."
+        },
+        "/contact": {
+            "title": "Contact",
+            "description": "Tell SoftConverts about your project. A few lines are enough, and we reply by email with questions and a first step."
+        },
+        "/privacy": {
+            "title": "Privacy policy",
+            "description": "What SoftConverts stores when you visit this website or send us a message, why we need it, and how to have it removed."
+        }
+    },
+    "projects": [
+        {
+            "slug": "estatecamp",
+            "name": "EstateCamp",
+            "headline": "Staff accommodation, run from one screen",
+            "summary": "Rooms, contracts, cheques, payments and salaries in one system for companies that house workers in the UAE, with an AI assistant that prepares the paperwork."
+        },
+        {
+            "slug": "abbasi-poultry",
+            "name": "Abbasi Poultry Services",
+            "headline": "A day of poultry supply, from rates to payments",
+            "summary": "Vendor rates, customer orders, drivers, payments and stock in one system for a poultry supplier in Pakistan, in English and Urdu."
+        },
+        {
+            "slug": "sds-real-estate",
+            "name": "SDS Real Estate",
+            "headline": "A Dubai agency its clients can search",
+            "summary": "A property website with search by type, budget and location, and an admin panel where the agency publishes its own listings."
+        },
+        {
+            "slug": "medz-solutions",
+            "name": "Medz-Solutions",
+            "headline": "A medical billing company, explained clearly",
+            "summary": "A marketing website for a US medical billing company, with its own blog, careers pages and consultation booking."
+        }
+    ],
+    "posts": [
+        {
+            "slug": "take-orders-on-whatsapp",
+            "title": "Take orders on WhatsApp without losing any",
+            "summary": "Customers will keep sending messages. This is how we turned them into an order list for a poultry supplier in Pakistan.",
+            "topic": "Automation",
+            "date": "2026-12-16"
+        },
+        {
+            "slug": "who-should-see-what",
+            "title": "Who should see what in your system",
+            "summary": "Salaries, balances and prices do not belong on every screen. Plan who can open what on a single page.",
+            "topic": "Planning",
+            "date": "2026-12-16"
+        },
+        {
+            "slug": "plan-for-two-languages",
+            "title": "Plan for two languages from the start",
+            "summary": "Arabic and Urdu change more than the words on a page. These are the decisions to make before the first screen is drawn.",
+            "topic": "Design",
+            "date": "2026-12-16"
+        },
+        {
+            "slug": "when-a-spreadsheet-is-no-longer-enough",
+            "title": "When a spreadsheet is no longer enough",
+            "summary": "A spreadsheet is a good place to start. These five signs show that the work has outgrown it.",
+            "topic": "Business systems",
+            "date": "2026-12-15"
+        },
+        {
+            "slug": "let-ai-prepare-the-paperwork",
+            "title": "Let AI prepare the paperwork, then check it",
+            "summary": "How we built ECScout, the assistant in EstateCamp, and why it saves nothing until a person approves it.",
+            "topic": "AI assistants",
+            "date": "2026-12-15"
+        },
+        {
+            "slug": "plan-seo-before-you-build",
+            "title": "Plan your SEO before you build",
+            "summary": "How easily people find your website depends on decisions made while it is being built. These are the ones to make early.",
+            "topic": "SEO",
+            "date": "2026-12-15"
+        },
+        {
+            "slug": "before-you-ask-for-a-quote",
+            "title": "What to write down before you ask for a quote",
+            "summary": "You do not need a technical document. One page with these five answers gets you a clearer price and fewer surprises.",
+            "topic": "Planning",
+            "date": "2026-12-15"
+        }
+    ]
+}

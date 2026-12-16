@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import BrowserFrame from '@/components/site/browser-frame';
 import PageIntro from '@/components/site/page-intro';
 import PillLink from '@/components/site/pill-link';
@@ -6,6 +5,7 @@ import PostCard from '@/components/site/post-card';
 import Reveal from '@/components/site/reveal';
 import RisingTitle from '@/components/site/rising-title';
 import { markedTitle, postDate, posts, readingTime } from '@/data/blog';
+import { cn } from '@/lib/utils';
 
 export default function BlogPost({ slug }: { slug: string }) {
     const index = Math.max(
@@ -17,14 +17,6 @@ export default function BlogPost({ slug }: { slug: string }) {
 
     return (
         <div key={post.slug}>
-            <Head title={post.title}>
-                <meta
-                    head-key="description"
-                    name="description"
-                    content={post.summary}
-                />
-            </Head>
-
             <article>
                 <PageIntro
                     page={post.topic}
@@ -65,7 +57,12 @@ export default function BlogPost({ slug }: { slug: string }) {
                                     </p>
                                 ))}
                                 {list && (
-                                    <ul className="grid gap-4">
+                                    <ul
+                                        className={cn(
+                                            'grid gap-4',
+                                            paragraphs && 'mt-6',
+                                        )}
+                                    >
                                         {list.map(({ title, text }) => (
                                             <li
                                                 key={text}

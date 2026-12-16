@@ -59,18 +59,16 @@ export default function Platforms() {
                                     aria-hidden
                                     className="grid size-10 shrink-0 place-items-center sm:size-11"
                                 >
-                                    {logo ? (
-                                        <img
-                                            src={`/images/platforms/${logo}`}
-                                            alt=""
-                                            loading="lazy"
-                                            className="size-8 object-contain sm:size-9"
-                                        />
-                                    ) : (
-                                        <span className="grid size-full place-items-center rounded-full bg-site-deep text-site-on-deep-accent">
-                                            {name[0]}
-                                        </span>
-                                    )}
+                                    <span className="grid size-full place-items-center rounded-full bg-site-deep text-site-on-deep-accent">
+                                        <svg
+                                            fill="currentColor"
+                                            className="size-5"
+                                        >
+                                            <use
+                                                href={`/images/platforms.svg#${logo}`}
+                                            />
+                                        </svg>
+                                    </span>
                                 </span>
                                 {name}
                             </li>

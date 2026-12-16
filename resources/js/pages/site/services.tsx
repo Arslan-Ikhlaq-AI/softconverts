@@ -1,9 +1,9 @@
-import { Head } from '@inertiajs/react';
 import Contact from '@/components/site/contact';
 import PageIntro from '@/components/site/page-intro';
 import PillLink from '@/components/site/pill-link';
 import Reveal from '@/components/site/reveal';
 import RisingTitle from '@/components/site/rising-title';
+import RoleTimeline from '@/components/site/role-timeline';
 import { serviceVisuals } from '@/components/site/service-visuals';
 import { principles, services } from '@/data/site';
 import { cn } from '@/lib/utils';
@@ -11,13 +11,6 @@ import { cn } from '@/lib/utils';
 export default function Services() {
     return (
         <>
-            <Head title="Services">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="System design, software development, SEO and marketing from one team. See what each service includes and what you get."
-                />
-            </Head>
             <PageIntro
                 page="Services"
                 title="Planned, built and *brought to market*"
@@ -104,6 +97,8 @@ export default function Services() {
                     },
                 )}
             </div>
+
+            <RoleTimeline />
 
             <section className="bg-site-soft py-24 lg:py-32">
                 <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20">

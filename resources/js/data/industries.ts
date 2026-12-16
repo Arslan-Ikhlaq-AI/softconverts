@@ -1,4 +1,17 @@
-import { Building2, House, Stethoscope, Truck } from 'lucide-react';
+import {
+    BellRing,
+    Building2,
+    CalendarCheck,
+    House,
+    Languages,
+    LockKeyhole,
+    MessageCircle,
+    ReceiptText,
+    Search,
+    Smartphone,
+    Stethoscope,
+    Truck,
+} from 'lucide-react';
 import { estateCamp, medz, poultry, sds } from '@/data/site';
 
 /** The industries we have built for, each with the project that shows it. */
@@ -8,7 +21,7 @@ export const industries = [
         label: 'Staff accommodation',
         icon: Building2,
         title: 'Rooms, contracts and cheques',
-        text: 'For companies that house workers across several camps and need one answer to who lives where and who has paid.',
+        text: 'For companies that house workers in several camps and need one answer to who lives where, until when, and who has paid.',
         changes: [
             {
                 before: 'Every camp keeps its own spreadsheet',
@@ -52,7 +65,7 @@ export const industries = [
         label: 'Food supply',
         icon: Truck,
         title: 'Orders, drivers and daily prices',
-        text: 'For suppliers who buy in the morning, deliver all day and need to know by evening what was sold, paid and left over.',
+        text: 'For suppliers who buy in the morning, deliver all day, and need to know by evening what was sold, what was paid and what is left.',
         changes: [
             {
                 before: 'Prices and orders arrive as messages',
@@ -78,7 +91,7 @@ export const industries = [
         changes: [
             {
                 before: 'Services are hard to explain',
-                after: 'A plain-language page for each service and speciality',
+                after: 'A plain-language page for each service',
             },
             {
                 before: 'Visitors leave without getting in touch',
@@ -89,6 +102,61 @@ export const industries = [
                 after: 'An admin panel for articles, jobs and applications',
             },
         ],
+        project: medz,
+    },
+];
+
+/**
+ * Parts that many businesses need, each already in daily use in a project.
+ * Shown under the industries, for visitors whose own industry is not there.
+ */
+export const readyParts = [
+    {
+        icon: LockKeyhole,
+        title: 'Access for each person',
+        text: 'Everyone opens only the pages and places that belong to their job.',
+        project: estateCamp,
+    },
+    {
+        icon: BellRing,
+        title: 'Reminders before a date',
+        text: 'Cheques, contracts and maintenance visits call for attention in time.',
+        project: estateCamp,
+    },
+    {
+        icon: MessageCircle,
+        title: 'Orders from WhatsApp',
+        text: 'Messages are read into a list, and unclear ones wait for a person.',
+        project: poultry,
+    },
+    {
+        icon: Smartphone,
+        title: 'An app for the road',
+        text: 'Drivers see their tasks on a phone and enter the money they receive.',
+        project: poultry,
+    },
+    {
+        icon: ReceiptText,
+        title: 'Payments and balances',
+        text: 'Full and part payments, each matched to what it was paid for.',
+        project: poultry,
+    },
+    {
+        icon: Languages,
+        title: 'Two languages',
+        text: 'English beside Arabic or Urdu, with the page turned right to left.',
+        project: estateCamp,
+    },
+    {
+        icon: Search,
+        title: 'Search that narrows down',
+        text: 'Visitors filter by type, budget and place until only good matches are left.',
+        project: sds,
+    },
+    {
+        icon: CalendarCheck,
+        title: 'Booking and applications',
+        text: 'Requests, job applications and files arrive in one admin panel.',
         project: medz,
     },
 ];

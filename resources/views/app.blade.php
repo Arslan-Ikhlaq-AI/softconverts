@@ -1,3 +1,8 @@
+@php
+    /** Set on the public website only. */
+    $meta = $page['props']['meta'] ?? null;
+    $siteTitle = isset($meta) ? "{$meta['title']} | ".config('app.name') : config('app.name');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
@@ -38,9 +43,30 @@
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        {{-- What is inside is only used when the server does not render the page itself --}}
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title data-inertia="">{{ $siteTitle }}</title>
+            @if ($meta)
+                <meta data-inertia="description" name="description" content="{{ $meta['description'] }}">
+                <link data-inertia="canonical" rel="canonical" href="{{ $meta['url'] }}">
+            @endif
         </x-inertia::head>
+        @if ($meta)
+            <meta property="og:site_name" content="{{ config('app.name') }}">
+            <meta property="og:type" content="{{ isset($meta['published']) ? 'article' : 'website' }}">
+            <meta property="og:title" content="{{ $meta['title'] }}">
+            <meta property="og:description" content="{{ $meta['description'] }}">
+            <meta property="og:url" content="{{ $meta['url'] }}">
+            <meta property="og:image" content="{{ $meta['image'] }}">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+            <meta name="twitter:card" content="summary_large_image">
+            <script type="application/ld+json">
+                {!! json_encode(App\Support\SiteContent::structuredData($meta), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+            </script>
+        @else
+            <meta name="robots" content="noindex">
+        @endif
     </head>
     <body class="font-sans antialiased">
         <x-inertia::app />

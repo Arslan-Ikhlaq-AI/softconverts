@@ -9,6 +9,7 @@ import {
     Sparkles,
     Stethoscope,
 } from 'lucide-react';
+import content from '@/data/content.json';
 
 export type Shot = {
     src: string;
@@ -20,20 +21,18 @@ export type Shot = {
 
 export type WorkStep = { title: string; text: string; shot: Shot };
 
-export type Project = {
-    slug: string;
-    name: string;
+export type Project = (typeof content.projects)[number] & {
     kind: string;
+    industry: string;
+    region: string;
+    languages?: string;
     /** Left out when there is only a private login page. */
     url?: string;
-    headline: string;
-    summary: string;
     challenge: string;
     solution: string;
     features: { title: string; text: string }[];
     /** How it works, one screen at a time. */
     steps?: WorkStep[];
-    stack: string[];
     cover: Shot;
     gallery: Shot[];
 };
@@ -52,15 +51,17 @@ const campShot = (name: string, alt: string) =>
 const poultryShot = (name: string, alt: string) =>
     shot(`poultry-${name}`, alt, 925);
 
-export const projects: Project[] = [
-    {
-        slug: 'estatecamp',
-        name: 'EstateCamp',
+/** The name, headline and summary of each project are in content.json. */
+const details: Record<
+    string,
+    Omit<Project, keyof (typeof content.projects)[number]>
+> = {
+    estatecamp: {
         kind: 'Property management software',
+        industry: 'Staff accommodation',
+        region: 'United Arab Emirates',
+        languages: 'English and Arabic',
         url: 'https://estatecamp.com',
-        headline: 'Staff accommodation, run from one screen',
-        summary:
-            'Rooms, contracts, cheques, payments and salaries in one system for companies that house workers in the UAE, with an AI assistant that prepares the paperwork.',
         challenge:
             'Companies that run staff accommodation often keep rooms in spreadsheets, rent in registers and cheque dates in a notebook. Every camp has its own copy, and the copies disagree.',
         solution:
@@ -82,8 +83,65 @@ export const projects: Project[] = [
                 title: 'Access set page by page',
                 text: 'Area managers see their camps, camp bosses see their own, and the office decides who can change what.',
             },
+            {
+                title: 'Quotes that become contracts',
+                text: 'Send an accommodation quote, see when the client opens it, and turn it into a contract once it is accepted.',
+            },
+            {
+                title: 'Maintenance that does not wait',
+                text: 'Repairs, service contracts and pest control visits in one list, with an alert before each one falls due.',
+            },
         ],
-        stack: ['Laravel', 'React', 'Inertia', 'Tailwind CSS', 'Recharts'],
+        steps: [
+            {
+                title: 'Send the quote',
+                text: 'The client reads it online. You see when it was opened, for how long, and when it is accepted.',
+                shot: campShot(
+                    'quotation',
+                    'An accepted accommodation quote with its activity history',
+                ),
+            },
+            {
+                title: 'Sign the contract',
+                text: 'An accepted quote turns into a contract with its rooms, its deposit and a date for every cheque.',
+                shot: campShot(
+                    'contract',
+                    'A tenancy contract with its payment schedule',
+                ),
+            },
+            {
+                title: 'Follow every cheque',
+                text: 'See what to deposit today, what is at the bank and what has bounced, for clients and for landlords.',
+                shot: campShot(
+                    'cheques',
+                    'Cheque list showing deposited, cleared and bounced cheques',
+                ),
+            },
+            {
+                title: 'Ask ECScout',
+                text: 'Tell it who paid. It finds the open invoice, prepares the payment and waits for your approval.',
+                shot: campShot(
+                    'assistant',
+                    'ECScout assistant preparing a payment and waiting for approval',
+                ),
+            },
+            {
+                title: 'Talk to the camps',
+                text: 'A camp boss reports a problem with a photo, and the office answers where everyone can find it later.',
+                shot: campShot(
+                    'chat',
+                    'Team chat in which a camp boss reports a broken air conditioner',
+                ),
+            },
+            {
+                title: 'See where you stand',
+                text: 'Occupancy, rent collected and overdue invoices for every camp are on the first page after you log in.',
+                shot: campShot(
+                    'dashboard',
+                    'EstateCamp dashboard with occupancy, rent roll and a collections chart',
+                ),
+            },
+        ],
         cover: campShot(
             'dashboard',
             'EstateCamp dashboard with occupancy, rent roll and a collections chart',
@@ -107,13 +165,11 @@ export const projects: Project[] = [
             ),
         ],
     },
-    {
-        slug: 'abbasi-poultry',
-        name: 'Abbasi Poultry Services',
+    'abbasi-poultry': {
         kind: 'Poultry supply management software',
-        headline: 'A day of poultry supply, from rates to payments',
-        summary:
-            'Vendor rates, customer orders, drivers, payments and stock in one system for a poultry supplier in Pakistan, in English and Urdu.',
+        industry: 'Food supply',
+        region: 'Pakistan',
+        languages: 'English and Urdu',
         challenge:
             'Poultry prices change every day. Rates and orders arrive as messages, and drivers carry both birds and cash. By evening someone has to work out who bought what, who paid, and what is left.',
         solution:
@@ -134,6 +190,14 @@ export const projects: Project[] = [
             {
                 title: 'Stock in the warehouse and on the road',
                 text: 'Birds still out with drivers stay on the list until they are returned or written off as a loss.',
+            },
+            {
+                title: 'A screen for each job',
+                text: 'The owner, the manager, the cashier and the drivers each open only the pages their work needs.',
+            },
+            {
+                title: 'Reports that close the day',
+                text: 'Deliveries, collections and profit for a day, a week or a month, ready to print or open in Excel.',
             },
         ],
         steps: [
@@ -189,7 +253,6 @@ export const projects: Project[] = [
                 ),
             },
         ],
-        stack: ['Laravel', 'React', 'Inertia', 'TypeScript', 'React Native'],
         cover: poultryShot(
             'dashboard',
             'Abbasi Poultry Services dashboard with the steps of the day, sales and money owed',
@@ -213,14 +276,11 @@ export const projects: Project[] = [
             ),
         ],
     },
-    {
-        slug: 'sds-real-estate',
-        name: 'SDS Real Estate',
+    'sds-real-estate': {
         kind: 'Property website and admin panel',
+        industry: 'Real estate',
+        region: 'Dubai, United Arab Emirates',
         url: 'https://sdsrealestate.ae',
-        headline: 'A Dubai agency its clients can search',
-        summary:
-            'A property website with search by type, budget and location, and an admin panel where the agency publishes its own listings.',
         challenge:
             'SDS sells, rents and manages everything from villas to labour camps. Buyers, tenants and landlords needed different answers from the same website.',
         solution:
@@ -242,8 +302,15 @@ export const projects: Project[] = [
                 title: 'A page for each service',
                 text: 'Off-plan, labour accommodation, commercial and management pages give search engines something specific to find.',
             },
+            {
+                title: 'The details buyers ask for',
+                text: 'Each property has its own page with price, size, floor plan, payment plan and a map.',
+            },
+            {
+                title: 'Nothing left unanswered',
+                text: 'The team marks each enquiry as handled, so everyone can see which ones still need a reply.',
+            },
         ],
-        stack: ['Laravel', 'React', 'Inertia', 'TypeScript', 'Tailwind CSS'],
         cover: shot(
             'sds-home',
             'SDS Real Estate home page with a property search over an aerial view of Dubai',
@@ -256,18 +323,15 @@ export const projects: Project[] = [
             shot('sds-about', 'SDS about page with the office at dusk'),
         ],
     },
-    {
-        slug: 'medz-solutions',
-        name: 'Medz-Solutions',
+    'medz-solutions': {
         kind: 'Healthcare website and content system',
+        industry: 'Healthcare',
+        region: 'United States',
         url: 'https://medzsolutions.com',
-        headline: 'A medical billing company, explained clearly',
-        summary:
-            'A marketing website for a US medical billing company, with its own blog, careers pages and consultation booking.',
         challenge:
             'Billing, coding and credentialing are hard to explain, and the people buying them are busy running a medical practice.',
         solution:
-            'Each service and speciality gets a plain-language page that leads to a booking form. Articles, job openings and applications are handled in an admin panel built for the team.',
+            'Each service has a plain-language page that leads to a booking form. Articles, job openings and applications are handled in an admin panel built for the team.',
         features: [
             {
                 title: 'Booking on the home page',
@@ -285,8 +349,15 @@ export const projects: Project[] = [
                 title: 'Cookie consent on record',
                 text: 'Visitor choices are stored and can be exported when needed.',
             },
+            {
+                title: 'Articles on schedule',
+                text: 'The team writes when it has time and picks the day each article goes live.',
+            },
+            {
+                title: 'A partner programme',
+                text: 'Affiliates apply on the website, and their applications wait in the admin panel next to the others.',
+            },
         ],
-        stack: ['Laravel', 'React', 'Vite', 'PHP'],
         cover: shot(
             'medz-home',
             'Medz-Solutions home page with two clinicians and a call to book a review',
@@ -296,7 +367,12 @@ export const projects: Project[] = [
             shot('medz-contact', 'Medz-Solutions contact page'),
         ],
     },
-];
+};
+
+export const projects: Project[] = content.projects.map((project) => ({
+    ...project,
+    ...details[project.slug],
+}));
 
 export const [estateCamp, poultry, sds, medz] = projects;
 
@@ -347,10 +423,10 @@ export const products = [
         title: estateCamp.headline,
         text: estateCamp.solution,
         points: [
-            'Rooms, contracts and payments in one place',
+            'Rooms, quotes, contracts and payments in one place',
             'Cheques tracked to the day they clear',
-            'English and Arabic',
-            'Access set page by page',
+            'Maintenance with an alert before it falls due',
+            'English and Arabic, with access set page by page',
         ],
         shot: estateCamp.cover,
         project: estateCamp,
@@ -362,8 +438,9 @@ export const products = [
         title: 'An assistant that asks first',
         text: 'Ask a question, or tell it what happened. ECScout finds the record and prepares the paperwork, then waits for your approval.',
         points: [
-            'Looks up records for you',
+            'Answers questions about rooms, cheques and invoices',
             'Prepares contracts, payments and quotations',
+            'Sees only what the person asking may open',
             'Saves nothing until someone approves it',
         ],
         shot: estateCamp.gallery[0],
@@ -377,7 +454,7 @@ export const products = [
         text: poultry.solution,
         points: [
             'Rates and orders read from WhatsApp',
-            'A task list on each driver’s phone',
+            'A phone app with each driver’s tasks',
             'Payments matched to deliveries',
             'English and Urdu',
         ],
@@ -394,11 +471,11 @@ export const services = [
         icon: Network,
         result: 'A system plan and screens you can comment on',
         title: 'Plan the system before anyone writes code',
-        text: 'We map your data, users and integrations, then choose an architecture that fits your budget and has room to grow.',
+        text: 'We map who will use the system, what they record and what it must connect to. You get a plan you can read and question before development starts.',
         points: [
             {
                 title: 'Architecture',
-                text: 'Which parts the system needs, how they work together and where they run.',
+                text: 'Which parts the system needs, how they work together, and where they run as you grow.',
             },
             {
                 title: 'Database design',
@@ -417,11 +494,11 @@ export const services = [
         icon: CodeXml,
         result: 'A working part to try at every stage',
         title: 'Build the product your team will use every day',
-        text: 'Web apps, admin panels, customer websites and AI assistants, designed and built by the same people.',
+        text: 'Web and mobile apps, admin panels, websites and AI assistants, designed and built by the same people.',
         points: [
             {
-                title: 'Web apps',
-                text: 'The system your team works in all day, on a computer or a phone.',
+                title: 'Web and mobile apps',
+                text: 'The system your team works in all day, in the office or on the road.',
             },
             {
                 title: 'Admin panels',
@@ -463,11 +540,11 @@ export const services = [
         icon: ChartSpline,
         result: 'A report of which channel brought each customer',
         title: 'Turn visitors into enquiries',
-        text: 'Campaigns, landing pages and tracking that show which channel brought each customer in.',
+        text: 'Campaigns that lead to a page made for them, with tracking that shows which channel brought each customer in.',
         points: [
             {
                 title: 'Campaigns',
-                text: 'Search, social and email campaigns that lead to a page made for them.',
+                text: 'Search, social and email, each with one clear message and one next step.',
             },
             {
                 title: 'Landing pages',
@@ -486,7 +563,7 @@ export const services = [
 export const principles = [
     {
         title: 'You see it before we build it',
-        text: 'The system plan and the screens come first, while changing your mind is still easy.',
+        text: 'The system plan and the screens come first, while changing your mind is still quick and cheap.',
     },
     {
         title: 'You try it while we build it',
@@ -502,29 +579,95 @@ export const principles = [
     },
 ];
 
+/** `needs` and `result` are shown on the services page only. */
 export const steps = [
     {
         title: 'Discover',
-        text: 'We learn how your business works today and what needs to change.',
+        text: 'We go through a normal working day with you and find out what slows it down.',
+        needs: 'Time with the people who do the work every day',
+        result: 'A list of what to build first and what can wait',
     },
     {
         title: 'Design',
         text: 'You see the system plan and the screens before development starts.',
+        needs: 'Your honest comments, while changes are still cheap',
+        result: 'The plan of the system and every important screen',
     },
     {
         title: 'Build',
-        text: 'We build in stages, so you can try each part as it is finished.',
+        text: 'We build in stages, and you try each part as soon as it is finished.',
+        needs: 'Someone from your team who tries each part',
+        result: 'A working part to open at the end of every stage',
     },
     {
         title: 'Grow',
-        text: 'After launch we improve the product and bring people to it.',
+        text: 'After launch we look after the product, improve it and bring people to it.',
+        needs: 'What your customers ask for and what your team wants next',
+        result: 'Updates, fixes and a report on where customers come from',
+    },
+];
+
+/**
+ * Everyday problems, what we do about each one, and the project in which the
+ * answer is already at work. Shown on the home page.
+ */
+export const startingPoints = [
+    {
+        problem: 'Our spreadsheets never agree',
+        answer: 'One record that everyone shares',
+        text: 'Each room, client and contract is entered once. When one of them changes, every page and report changes with it.',
+        project: estateCamp,
+        shot: estateCamp.cover,
+    },
+    {
+        problem: 'Orders get lost in WhatsApp',
+        answer: 'Messages become an order list',
+        text: 'Your customers keep writing as they do now. The system reads their messages into one list, and anything unclear waits for a person.',
+        project: poultry,
+        shot: poultry.gallery[0],
+    },
+    {
+        problem: 'We cannot tell who has paid',
+        answer: 'Every payment has a place',
+        text: 'Money is matched to the delivery or invoice it belongs to, so you can explain each balance and see how old each debt is.',
+        project: poultry,
+        shot: poultry.steps![4].shot,
+    },
+    {
+        problem: 'Typing paperwork takes all day',
+        answer: 'An assistant prepares it, you approve it',
+        text: 'Tell it what happened in plain words. It finds the record and fills in the document, and nothing is saved until you agree.',
+        project: estateCamp,
+        shot: estateCamp.gallery[0],
+    },
+    {
+        problem: 'Every small change needs a developer',
+        answer: 'Your team publishes its own content',
+        text: 'Listings, photos, articles and job openings are added in an admin panel, with a switch that decides when they go live.',
+        project: sds,
+        shot: sds.cover,
+    },
+    {
+        problem: 'Our website brings no enquiries',
+        answer: 'Pages that answer, then ask',
+        text: 'Each service gets a page in plain language that answers what visitors came to find out, and leads them to one short form.',
+        project: medz,
+        shot: medz.cover,
     },
 ];
 
 export const faqs = [
     {
         question: 'What does SoftConverts do?',
-        answer: 'We design software systems, build web products and websites, and market them through SEO and campaigns. You can hire us for one of these or for all of them.',
+        answer: 'We design software systems, build web and mobile products, and bring customers to them through SEO and campaigns. You can hire us for one of these or for all of them.',
+    },
+    {
+        question: 'What does a project cost?',
+        answer: 'That depends on what the system has to do, who will use it and what it must connect to. Tell us those three things and we will reply with questions, then with a plan that shows what each stage contains. Our blog has a one-page list that helps you prepare.',
+    },
+    {
+        question: 'How long does it take?',
+        answer: 'A website takes less time than a business system, so one number for both would be a guess. We agree on the stages before development starts, and you try the first part long before the last one is built.',
     },
     {
         question: 'Can you improve a system we already have?',
@@ -535,8 +678,16 @@ export const faqs = [
         answer: 'Mostly Laravel and React, with TypeScript and Tailwind CSS. If your project needs something else, we will explain why before we choose it.',
     },
     {
+        question: 'Can it work in Arabic or Urdu?',
+        answer: 'Yes. EstateCamp works in English and Arabic, and Abbasi Poultry Services in English and Urdu. Arabic and Urdu pages are laid out from right to left, and each person picks their own language.',
+    },
+    {
         question: 'Can you add AI to our software?',
         answer: 'Yes. In EstateCamp we built an assistant that looks up records and prepares documents, and it waits for approval before saving anything.',
+    },
+    {
+        question: 'What happens after launch?',
+        answer: 'We can look after hosting, updates and fixes, and keep improving the product. Your team can also run it without us: SDS Real Estate publishes its own properties and Medz-Solutions its own articles.',
     },
     {
         question: 'How do we start?',

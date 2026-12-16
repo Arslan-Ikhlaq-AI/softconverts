@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import BrowserFrame from '@/components/site/browser-frame';
 import HowItWorks from '@/components/site/how-it-works';
@@ -16,20 +16,16 @@ export default function CaseStudy({ slug }: { slug: string }) {
     );
     const project = projects[index];
     const next = projects[(index + 1) % projects.length];
+    // Screens that the steps already show are not repeated below them
+    const gallery = project.gallery.filter(
+        ({ src }) => !project.steps?.some(({ shot }) => shot.src === src),
+    );
 
     return (
         <article key={project.slug}>
-            <Head title={`${project.name} case study`}>
-                <meta
-                    head-key="description"
-                    name="description"
-                    content={project.summary}
-                />
-            </Head>
-
             <PageIntro
                 page={project.name}
-                parent={{ label: 'Work', href: '/#work' }}
+                parent={{ label: 'Work', href: '/work' }}
                 title={project.headline}
                 text={project.summary}
                 cover={
@@ -47,7 +43,10 @@ export default function CaseStudy({ slug }: { slug: string }) {
                     </PillLink>
                 )}
                 {project.steps && (
-                    <PillLink href="#how-it-works" variant="gold">
+                    <PillLink
+                        href="#how-it-works"
+                        variant={project.url ? 'ghost' : 'gold'}
+                    >
                         See how it works
                     </PillLink>
                 )}
@@ -95,25 +94,34 @@ export default function CaseStudy({ slug }: { slug: string }) {
                             </Reveal>
                         ))}
                     </dl>
-                    <div className="mt-16 grid gap-7 md:grid-cols-2">
-                        {project.gallery.map((shot) => (
-                            <Reveal key={shot.src}>
-                                <BrowserFrame shot={shot} />
-                            </Reveal>
-                        ))}
-                    </div>
+                    {gallery.length > 0 && (
+                        <div className="mt-16 grid gap-7 md:grid-cols-2">
+                            {gallery.map((shot) => (
+                                <Reveal key={shot.src}>
+                                    <BrowserFrame shot={shot} />
+                                </Reveal>
+                            ))}
+                        </div>
+                    )}
                     <div className="mt-14 flex flex-wrap items-center gap-2.5">
                         <h2 className="mr-3 font-semibold text-site-heading">
-                            Built with
+                            At a glance
                         </h2>
-                        {project.stack.map((name) => (
-                            <span
-                                key={name}
-                                className="rounded-full bg-white px-4 py-1.5 text-site-heading"
-                            >
-                                {name}
-                            </span>
-                        ))}
+                        {[
+                            project.industry,
+                            project.region,
+                            project.languages,
+                        ].map(
+                            (name) =>
+                                name && (
+                                    <span
+                                        key={name}
+                                        className="rounded-full bg-white px-4 py-1.5 text-site-heading"
+                                    >
+                                        {name}
+                                    </span>
+                                ),
+                        )}
                     </div>
                 </div>
             </section>

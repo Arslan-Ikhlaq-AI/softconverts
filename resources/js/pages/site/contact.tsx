@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import ContactEmail from '@/components/site/contact-email';
 import ContactForm from '@/components/site/contact-form';
@@ -10,7 +9,7 @@ import RisingTitle from '@/components/site/rising-title';
 const nextSteps = [
     {
         title: 'We read it and write back',
-        text: 'You get a reply by email with our questions about your project.',
+        text: 'A person reads your message and replies by email with questions about your project.',
     },
     {
         title: 'You show us how you work',
@@ -18,7 +17,7 @@ const nextSteps = [
     },
     {
         title: 'You get a plan',
-        text: 'It lists the main parts, the order we would build them in and where to start.',
+        text: 'It lists the main parts, the order we would build them in and the best place to start.',
     },
 ];
 
@@ -31,13 +30,6 @@ const helpful = [
 export default function ContactPage() {
     return (
         <>
-            <Head title="Contact">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="Tell SoftConverts about your project. A few lines are enough, and we reply by email with questions and a first step."
-                />
-            </Head>
             <PageIntro
                 page="Contact"
                 title="Tell us what is *slowing you down*"

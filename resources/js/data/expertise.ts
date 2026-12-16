@@ -48,7 +48,7 @@ export const expertise = [
         label: 'Build',
         icon: CodeXml,
         title: 'Websites, apps and stores',
-        text: 'Web, mobile and store software, delivered in stages that you can open and test yourself.',
+        text: 'Web apps, mobile apps and online stores, delivered in stages that you can open and test yourself.',
         skills: [
             'Web apps',
             'Mobile apps',
@@ -80,7 +80,7 @@ export const expertise = [
         label: 'Artificial intelligence',
         icon: BrainCircuit,
         title: 'Assistants that ask first',
-        text: 'Assistants that find records and prepare documents, with a person approving the result.',
+        text: 'Assistants that find records and prepare documents, with a person approving every result.',
         skills: [
             'AI consulting',
             'Implementation',
@@ -96,7 +96,7 @@ export const expertise = [
         label: 'Managed services',
         icon: ServerCog,
         title: 'Looked after once it is live',
-        text: 'We take care of hosting, updates and fixes after launch, so your team can get on with its own work.',
+        text: 'We look after hosting, updates and fixes once the product is live, so your team can get on with its own work.',
         skills: [
             'Site maintenance',
             'Cloud management',
@@ -126,32 +126,36 @@ export type PlatformGroup = (typeof platformGroups)[number]['id'];
 export type Platform = {
     name: string;
     group: PlatformGroup;
-    /** The file name of its logo in public/images/platforms. */
-    logo?: string;
+    /** The id of its logo in public/images/platforms.svg. */
+    logo: string;
 };
 
 /** Platforms we build on or connect to. */
 export const platforms: Platform[] = [
-    { name: 'PHP', group: 'development' },
-    { name: 'Laravel', group: 'development' },
-    { name: 'Symfony', group: 'development' },
-    { name: 'React', group: 'development' },
-    { name: 'React Native', group: 'mobile' },
-    { name: 'Flutter', group: 'mobile' },
-    { name: 'Android', group: 'mobile' },
-    { name: 'WordPress', group: 'commerce' },
-    { name: 'Shopify', group: 'commerce' },
-    { name: 'PrestaShop', group: 'commerce' },
-    { name: 'Magento', group: 'commerce' },
-    { name: 'Amazon Web Services', group: 'cloud' },
-    { name: 'Microsoft Azure', group: 'cloud' },
-    { name: 'Vercel', group: 'cloud' },
-    { name: 'DigitalOcean', group: 'cloud' },
-    { name: 'Cloudflare', group: 'cloud' },
-    { name: 'Elasticsearch', group: 'cloud' },
-    { name: 'Google Analytics', group: 'marketing' },
-    { name: 'Google Search Console', group: 'marketing' },
-    { name: 'Semrush', group: 'marketing' },
-    { name: 'HubSpot', group: 'marketing' },
-    { name: 'Mailchimp', group: 'marketing' },
+    { name: 'PHP', logo: 'php', group: 'development' },
+    { name: 'Laravel', logo: 'laravel', group: 'development' },
+    { name: 'Symfony', logo: 'symfony', group: 'development' },
+    { name: 'React', logo: 'react', group: 'development' },
+    { name: 'React Native', logo: 'react', group: 'mobile' },
+    { name: 'Flutter', logo: 'flutter', group: 'mobile' },
+    { name: 'Android', logo: 'android', group: 'mobile' },
+    { name: 'WordPress', logo: 'wordpress', group: 'commerce' },
+    { name: 'Shopify', logo: 'shopify', group: 'commerce' },
+    { name: 'PrestaShop', logo: 'prestashop', group: 'commerce' },
+    { name: 'Magento', logo: 'magento', group: 'commerce' },
+    { name: 'Amazon Web Services', logo: 'amazonaws', group: 'cloud' },
+    { name: 'Microsoft Azure', logo: 'microsoftazure', group: 'cloud' },
+    { name: 'Vercel', logo: 'vercel', group: 'cloud' },
+    { name: 'DigitalOcean', logo: 'digitalocean', group: 'cloud' },
+    { name: 'Cloudflare', logo: 'cloudflare', group: 'cloud' },
+    { name: 'Elasticsearch', logo: 'elasticsearch', group: 'cloud' },
+    { name: 'Google Analytics', logo: 'googleanalytics', group: 'marketing' },
+    {
+        name: 'Google Search Console',
+        logo: 'googlesearchconsole',
+        group: 'marketing',
+    },
+    { name: 'Semrush', logo: 'semrush', group: 'marketing' },
+    { name: 'HubSpot', logo: 'hubspot', group: 'marketing' },
+    { name: 'Mailchimp', logo: 'mailchimp', group: 'marketing' },
 ];

@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import BrowserFrame from '@/components/site/browser-frame';
 import Contact from '@/components/site/contact';
@@ -14,13 +13,6 @@ import { show } from '@/routes/work';
 export default function Products() {
     return (
         <>
-            <Head title="Products">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="EstateCamp for staff accommodation, its AI assistant ECScout, and Abbasi Poultry Services for poultry supply."
-                />
-            </Head>
             <PageIntro
                 page="Products"
                 title="Software that is *already at work*"

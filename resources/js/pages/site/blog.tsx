@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import Contact from '@/components/site/contact';
 import PageIntro from '@/components/site/page-intro';
 import PostCard from '@/components/site/post-card';
@@ -10,13 +9,6 @@ export default function Blog() {
 
     return (
         <>
-            <Head title="Blog">
-                <meta
-                    head-key="description"
-                    name="description"
-                    content="Short articles on business software, AI assistants and SEO, written from projects SoftConverts has built."
-                />
-            </Head>
             <PageIntro
                 page="Blog"
                 title="Notes from *real projects*"

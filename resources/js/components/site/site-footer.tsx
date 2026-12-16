@@ -26,10 +26,13 @@ const columns = [
     },
     {
         title: 'Work',
-        links: projects.map(({ name, slug }) => ({
-            label: name,
-            href: show(slug).url,
-        })),
+        links: [
+            ...projects.map(({ name, slug }) => ({
+                label: name,
+                href: show(slug).url,
+            })),
+            { label: 'All work', href: '/work' },
+        ],
     },
 ];
 
@@ -77,9 +80,15 @@ export default function SiteFooter() {
                         </div>
                     ))}
                 </div>
-                <p className="mt-16 border-t border-site-deep-line pt-6 text-sm">
-                    © {new Date().getFullYear()} SoftConverts
-                </p>
+                <div className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-site-deep-line pt-6 text-sm">
+                    <p>© {new Date().getFullYear()} SoftConverts</p>
+                    <a
+                        href="/privacy"
+                        className="transition-colors duration-300 hover:text-site-on-deep-accent"
+                    >
+                        Privacy policy
+                    </a>
+                </div>
             </div>
         </footer>
     );

@@ -1,8 +1,9 @@
-import { Form, usePage } from '@inertiajs/react';
+import { Form, Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { services } from '@/data/site';
+import { privacy } from '@/routes';
 import { store } from '@/routes/project-enquiries';
 
 function Field({
@@ -179,6 +180,17 @@ export default function ContactForm() {
                                 {processing ? 'Sending...' : 'Send message'}
                                 <ArrowUpRight aria-hidden />
                             </button>
+                            <p className="-mt-2 text-sm">
+                                We use these details only to answer you. Read
+                                our{' '}
+                                <Link
+                                    href={privacy()}
+                                    className="font-medium text-site-heading underline underline-offset-4"
+                                >
+                                    privacy policy
+                                </Link>
+                                .
+                            </p>
                         </>
                     )}
                 </Form>
