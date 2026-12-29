@@ -10,7 +10,7 @@ export default function WorkPage() {
             <PageIntro
                 page="Work"
                 title="Built, launched and *in use*"
-                text="Two business systems and two client websites. Each case study shows the problem, what we built and the screens people work with."
+                text="Three business systems and two client websites. Each case study shows the problem, what we built and the screens people work with."
             />
             <div className="mx-auto grid max-w-[1320px] gap-16 px-5 py-20 sm:px-8 lg:gap-24 lg:py-28">
                 {projects.map((project, index) => (

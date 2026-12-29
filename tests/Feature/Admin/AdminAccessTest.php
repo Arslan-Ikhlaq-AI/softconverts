@@ -1,10 +1,18 @@
 <?php
 
+use App\Models\Licence;
 use App\Models\ProjectEnquiry;
+use App\Models\Release;
 use App\Models\User;
 
 test('only admins can open the admin panel', function (string $method, string $route) {
-    $url = route($route, str_starts_with($route, 'enquiries.') ? ProjectEnquiry::factory()->create() : []);
+    $url = route($route, match (true) {
+        str_starts_with($route, 'enquiries.') => ProjectEnquiry::factory()->create(),
+        in_array($route, ['licences.show', 'licences.update', 'licences.extend', 'licences.block']) => Licence::factory()->create(),
+        $route === 'customers.show' => User::factory()->create(),
+        $route === 'releases.destroy' => Release::factory()->create(),
+        default => [],
+    });
 
     $this->call($method, $url)->assertRedirect(route('login'));
 
@@ -23,11 +31,28 @@ test('only admins can open the admin panel', function (string $method, string $r
     ['GET', 'email-settings.edit'],
     ['PUT', 'email-settings.update'],
     ['POST', 'email-settings.test'],
+    ['GET', 'licences.index'],
+    ['POST', 'licences.store'],
+    ['GET', 'licences.show'],
+    ['PUT', 'licences.update'],
+    ['POST', 'licences.extend'],
+    ['PUT', 'licences.block'],
+    ['GET', 'customers.index'],
+    ['GET', 'customers.show'],
+    ['GET', 'downloads'],
+    ['GET', 'releases.index'],
+    ['POST', 'releases.store'],
+    ['DELETE', 'releases.destroy'],
 ]);
 
-test('strangers cannot create an account', function () {
-    $this->get('/register')->assertNotFound();
-    $this->post('/register')->assertNotFound();
+test('whoever signs up on the website is never an admin', function () {
+    $this->post('/register', [
+        'name' => 'Ali Raza', 'email' => 'ali@example.com', 'phone' => '0300 1234567', 'company' => 'Ali Book Shop',
+        'password' => 'bookshop1', 'password_confirmation' => 'bookshop1', 'is_admin' => true,
+    ])->assertSessionHasNoErrors();
+
+    expect(User::sole()->is_admin)->toBeFalse();
+    $this->get(route('dashboard'))->assertForbidden();
 });
 
 test('a command creates an admin who can sign in', function () {
@@ -39,7 +64,9 @@ test('a command creates an admin who can sign in', function () {
         ->assertSuccessful();
 
     $this->post(route('login.store'), ['email' => 'sara@example.com', 'password' => 'a-long-password'])
-        ->assertRedirect(route('dashboard', absolute: false));
+        ->assertRedirect(route('account', absolute: false));
+
+    $this->get(route('account'))->assertRedirect(route('dashboard'));
 
     $this->get(route('dashboard'))->assertOk();
 });

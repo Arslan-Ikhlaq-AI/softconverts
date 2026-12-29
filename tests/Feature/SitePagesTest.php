@@ -10,6 +10,7 @@ test('every public page opens', function (string $route, string $component) {
 })->with([
     ['home', 'site/home'],
     ['products', 'site/products'],
+    ['apps', 'site/apps'],
     ['services', 'site/services'],
     ['expertise', 'site/expertise'],
     ['industries', 'site/industries'],

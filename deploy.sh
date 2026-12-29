@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Deploys the SoftConverts website on the cPanel server.
+# Deploys the SoftConverts website on the server (Hostinger, or a cPanel host such as Namecheap).
 #
 # GitHub Actions builds every push to main into the production branch
 # (.github/workflows/deploy.yml). Run on the server, from the folder the site
@@ -8,7 +8,8 @@
 #
 #   bash ~/softconverts/deploy.sh
 #
-# The domain's document root must be the "public" folder inside it.
+# The domain's document root must be the "public" folder inside it. Hostinger always serves
+# ~/domains/softconverts.com/public_html, so there that folder is a link to ~/softconverts/public.
 #
 # Without git it also works: run "npm run build" on your computer, upload the
 # project without node_modules, vendor, .env, public/hot and database/database.sqlite,
@@ -59,22 +60,34 @@ INERTIA_SSR_ENABLED=false
 EOF
 }
 
-# Rules for this server only, put ahead of the repo's public/.htaccess: PHP 8.3 for the site,
-# and one address for it, https without www. Certificate checks under /.well-known pass through.
+# Rules for this server only, put ahead of the repo's public/.htaccess: PHP 8.3 for the site
+# (cPanel only, Hostinger sets the version in hPanel), and one address for it, https without www.
+# Certificate checks under /.well-known pass through.
 server_htaccess_rules() {
     local host="$1"
     local host_pattern="${host//./\\.}"
 
-    cat <<EOF
-# Added by deploy.sh on the server: edit public/.htaccess in the repo instead.
+    echo '# Added by deploy.sh on the server: edit public/.htaccess in the repo instead.'
+
+    if [[ ! -d "$HOME/domains/$host" ]]; then
+        cat <<'EOF'
 <IfModule mime_module>
     AddHandler application/x-httpd-alt-php83 .php .php8 .phtml
 </IfModule>
 
+EOF
+    fi
+
+    # A CDN in front of the site may reach it over http, and says so in X-Forwarded-Proto.
+    cat <<EOF
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteCond %{REQUEST_URI} !^/\.well-known/
-    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteRule ^ https://${host}%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
     RewriteCond %{HTTP_HOST} !^${host_pattern}$ [NC]
     RewriteRule ^ https://${host}%{REQUEST_URI} [L,R=301]
 </IfModule>
@@ -110,9 +123,12 @@ main() {
     fi
 
     echo "→ Installing Composer packages"
-    "$PHP_BIN" "$(command -v composer)" install --no-dev --optimize-autoloader --no-interaction --no-progress
+    # Hostinger turns off proc_open, which Composer needs to run scripts, so the one that matters runs after it.
+    "$PHP_BIN" "$(command -v composer)" install --no-dev --no-scripts --optimize-autoloader --no-interaction --no-progress
+    rm -f bootstrap/cache/{config,events,packages,routes-v7,services}.php
+    "$PHP_BIN" artisan package:discover
 
-    if [[ "$is_first_deploy" == true ]]; then
+    if grep -q '^APP_KEY=$' .env; then
         "$PHP_BIN" artisan key:generate --force
     fi
 

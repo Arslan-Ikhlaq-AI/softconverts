@@ -6,7 +6,9 @@ import PageIntro from '@/components/site/page-intro';
 import PillLink from '@/components/site/pill-link';
 import Reveal from '@/components/site/reveal';
 import RisingTitle from '@/components/site/rising-title';
+import { apps } from '@/data/apps';
 import { projects } from '@/data/site';
+import { show as showApp } from '@/routes/apps';
 import { show } from '@/routes/work';
 
 export default function CaseStudy({ slug }: { slug: string }) {
@@ -16,6 +18,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
     );
     const project = projects[index];
     const next = projects[(index + 1) % projects.length];
+    const app = apps.find((app) => app.slug === project.slug);
     // Screens that the steps already show are not repeated below them
     const gallery = project.gallery.filter(
         ({ src }) => !project.steps?.some(({ shot }) => shot.src === src),
@@ -37,6 +40,11 @@ export default function CaseStudy({ slug }: { slug: string }) {
                     />
                 }
             >
+                {app && (
+                    <PillLink href={showApp(app.slug).url} variant="gold">
+                        Try it free
+                    </PillLink>
+                )}
                 {project.url && (
                     <PillLink href={project.url} variant="gold">
                         Visit website
@@ -45,7 +53,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
                 {project.steps && (
                     <PillLink
                         href="#how-it-works"
-                        variant={project.url ? 'ghost' : 'gold'}
+                        variant={project.url || app ? 'ghost' : 'gold'}
                     >
                         See how it works
                     </PillLink>

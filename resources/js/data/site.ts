@@ -8,6 +8,7 @@ import {
     Search,
     Sparkles,
     Stethoscope,
+    Store,
 } from 'lucide-react';
 import content from '@/data/content.json';
 
@@ -50,6 +51,9 @@ const campShot = (name: string, alt: string) =>
 
 const poultryShot = (name: string, alt: string) =>
     shot(`poultry-${name}`, alt, 925);
+
+const deskShot = (name: string, alt: string) =>
+    shot(`stationerydesk-${name}`, alt, 925);
 
 /** The name, headline and summary of each project are in content.json. */
 const details: Record<
@@ -163,6 +167,85 @@ const details: Record<
                 'quotation',
                 'An accommodation quote with its activity history',
             ),
+        ],
+    },
+    stationerydesk: {
+        kind: 'Shop management software for Windows and Ubuntu',
+        industry: 'Shops and retail',
+        region: 'Pakistan',
+        challenge:
+            'A shop that sells books, uniforms, sports items and gas often keeps a register for each. Nobody can say quickly what is in stock, who still has to pay, or what the day really earned.',
+        solution:
+            'StationeryDesk keeps the whole shop on one computer. Every sale updates the stock, the customer’s balance and the day’s profit, and a backup is written by itself. It keeps working when the internet does not.',
+        features: [
+            {
+                title: 'Sales at the counter',
+                text: 'Scan a barcode or type a name, take the money and print a receipt or a full invoice.',
+            },
+            {
+                title: 'Uniforms and shoes by size',
+                text: 'Each size has its own stock, so you see at once which ones are nearly finished.',
+            },
+            {
+                title: 'Gas cylinders, full and empty',
+                text: 'Cylinders received and sold each day, and the ones that customers still have to bring back.',
+            },
+            {
+                title: 'Stock with its real cost',
+                text: 'Record each delivery with its supplier and date. The cost, and so the profit, follows by itself.',
+            },
+            {
+                title: 'Who has to pay, and when',
+                text: 'Credit sales, part payments and lent items in one list, with the late ones marked.',
+            },
+            {
+                title: 'A backup you do not think about',
+                text: 'A copy is written after every change. On a new computer, one button brings the whole shop back.',
+            },
+        ],
+        steps: [
+            {
+                title: 'Receive the stock',
+                text: 'Enter what came in, from whom and at what cost. Products that run low can be added with one button.',
+                shot: deskShot(
+                    'receive',
+                    'A delivery being entered with pieces, cost and sale price',
+                ),
+            },
+            {
+                title: 'Sell',
+                text: 'Books, a shirt in the right size and a gas cylinder can all be on the same bill.',
+                shot: deskShot(
+                    'sale',
+                    'New sale screen with products on the left and the bill on the right',
+                ),
+            },
+            {
+                title: 'Follow what is owed',
+                text: 'See who took something on credit, what is late, and record a payment when it arrives.',
+                shot: deskShot(
+                    'borrowed',
+                    'List of customers with items to return or money to pay',
+                ),
+            },
+            {
+                title: 'Close the day',
+                text: 'Sales, profit, expenses and cash on one page, ready to print or save.',
+                shot: deskShot(
+                    'summary',
+                    'Daily summary with sales, profit, expenses and cash',
+                ),
+            },
+        ],
+        cover: deskShot(
+            'home',
+            'StationeryDesk home screen with sales, profit, stock and a chart of the last 14 days',
+        ),
+        gallery: [
+            deskShot('sizes', 'Uniforms and shoes with the stock of each size'),
+            deskShot('gas', 'Gas cylinders received, sold, full and empty'),
+            deskShot('reports', 'Sales report for each day of a month'),
+            deskShot('backup', 'Backup page with the saved copies'),
         ],
     },
     'abbasi-poultry': {
@@ -374,7 +457,7 @@ export const projects: Project[] = content.projects.map((project) => ({
     ...details[project.slug],
 }));
 
-export const [estateCamp, poultry, sds, medz] = projects;
+export const [estateCamp, poultry, stationeryDesk, sds, medz] = projects;
 
 export const showcase = [
     {
@@ -390,6 +473,13 @@ export const showcase = [
         caption: 'Poultry supply management software',
         project: poultry,
         shot: poultry.cover,
+    },
+    {
+        label: 'StationeryDesk',
+        icon: Store,
+        caption: 'Desktop app for shops',
+        project: stationeryDesk,
+        shot: stationeryDesk.cover,
     },
     {
         label: 'SDS Real Estate',
@@ -461,6 +551,23 @@ export const products = [
         shot: poultry.cover,
         project: poultry,
         steps: poultry.steps,
+    },
+    {
+        id: 'stationerydesk',
+        name: stationeryDesk.name,
+        kind: stationeryDesk.kind,
+        title: stationeryDesk.headline,
+        text: stationeryDesk.solution,
+        points: [
+            'Sales, stock, credit and profit together',
+            'Uniforms by size and gas by the cylinder',
+            'Works without the internet',
+            'Free to try for 7 days',
+        ],
+        shot: stationeryDesk.cover,
+        project: stationeryDesk,
+        /** Has its own page with the download. */
+        app: 'stationerydesk',
     },
 ];
 

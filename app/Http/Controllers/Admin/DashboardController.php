@@ -4,9 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\EnquiryService;
 use App\Enums\EnquiryStatus;
+use App\Enums\LicenceStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Download;
+use App\Models\Licence;
 use App\Models\MailSetting;
 use App\Models\ProjectEnquiry;
+use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,6 +35,12 @@ class DashboardController extends Controller
                     ->where('created_at', '<', now()->subDays(30))
                     ->count(),
                 'total' => ProjectEnquiry::count(),
+            ],
+            'apps' => [
+                'customers' => User::where('is_admin', false)->count(),
+                'downloads' => Download::where('created_at', '>=', now()->subDays(30))->count(),
+                'trials' => Licence::query()->tap(fn ($query) => Licence::whereStatus($query, LicenceStatus::Trial))->count(),
+                'active' => Licence::query()->tap(fn ($query) => Licence::whereStatus($query, LicenceStatus::Active))->count(),
             ],
             'services' => collect(EnquiryService::cases())
                 ->map(fn (EnquiryService $service) => [

@@ -1,6 +1,12 @@
 import { Link, usePage } from '@inertiajs/react';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import {
+    ArrowRight,
+    ChevronDown,
+    CircleUserRound,
+    Menu,
+    X,
+} from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
@@ -34,8 +40,8 @@ function PanelFooter({ href, children }: { href: string; children: string }) {
 
 function ProductsPanel() {
     return (
-        <div className="w-[820px] p-3">
-            <ul className="grid grid-cols-3 gap-2">
+        <div className="w-[960px] p-3">
+            <ul className="grid grid-cols-4 gap-2">
                 {products.map(({ id, name, kind, shot }) => (
                     <li key={id}>
                         <NavigationMenu.Link asChild>
@@ -117,6 +123,7 @@ type MenuItem = { label: string; href: string; panel?: ReactNode };
 
 const items: MenuItem[] = [
     { label: 'Products', href: '/products', panel: <ProductsPanel /> },
+    { label: 'Desktop apps', href: '/apps' },
     {
         label: 'Services',
         href: '/services',
@@ -150,11 +157,10 @@ const items: MenuItem[] = [
             />
         ),
     },
-    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
 ];
 
-/** The menu item for this page. An article also counts as the blog. */
+/** The menu item for this page, also for the pages below it. */
 function useCurrentItem() {
     const path = usePage().url.split(/[?#]/)[0];
 
@@ -171,6 +177,9 @@ export default function SiteHeader() {
         shown: false,
     });
     const current = useCurrentItem();
+    const account = usePage().props.auth.user
+        ? { label: 'My account', href: '/account' }
+        : { label: 'Log in', href: '/login' };
 
     const highlightItem = ({ currentTarget }: { currentTarget: HTMLElement }) =>
         setHighlight({
@@ -182,7 +191,7 @@ export default function SiteHeader() {
 
     const itemClass = (label: string) =>
         cn(
-            'relative flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2.5 text-[15px] font-medium transition-colors duration-300 hover:text-site-on-deep data-[state=open]:text-site-on-deep xl:px-4.5',
+            'relative flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 hover:text-site-on-deep data-[state=open]:text-site-on-deep xl:px-3.5',
             label === current ? 'text-site-on-deep' : 'text-site-on-deep-muted',
         );
 
@@ -266,11 +275,19 @@ export default function SiteHeader() {
                     </NavigationMenu.Root>
 
                     <div className="flex items-center gap-2">
+                        <Link
+                            href={account.href}
+                            aria-label={account.label}
+                            title={account.label}
+                            className="grid size-11 place-items-center rounded-full text-site-on-deep-muted transition-colors duration-300 hover:bg-white/10 hover:text-site-on-deep"
+                        >
+                            <CircleUserRound aria-hidden className="size-6" />
+                        </Link>
                         <PillLink
                             href="/contact"
                             size="sm"
                             variant="gold"
-                            className="max-sm:hidden"
+                            className="max-sm:hidden lg:max-xl:hidden"
                         >
                             Start a project
                         </PillLink>

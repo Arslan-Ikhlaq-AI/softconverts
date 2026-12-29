@@ -35,6 +35,13 @@ class SiteContent
             ];
         }
 
+        foreach ($content['apps'] as $app) {
+            $pages["/apps/{$app['slug']}"] = [
+                'title' => "{$app['name']}: {$app['kind']}",
+                'description' => $app['summary'],
+            ];
+        }
+
         foreach ($content['posts'] as $post) {
             $pages["/blog/{$post['slug']}"] = [
                 'title' => $post['title'],
@@ -92,7 +99,7 @@ class SiteContent
     }
 
     /**
-     * @param  'projects'|'posts'  $list
+     * @param  'projects'|'posts'|'apps'  $list
      * @return list<string>
      */
     public static function slugs(string $list): array
@@ -101,9 +108,28 @@ class SiteContent
     }
 
     /**
+     * The desktop apps that customers can download.
+     *
+     * @return list<array{slug: string, name: string, kind: string, headline: string, summary: string, trial_days: int}>
+     */
+    public static function apps(): array
+    {
+        return self::read()['apps'];
+    }
+
+    /**
+     * @return array{slug: string, name: string, kind: string, headline: string, summary: string, trial_days: int}|null
+     */
+    public static function app(string $slug): ?array
+    {
+        return array_column(self::apps(), null, 'slug')[$slug] ?? null;
+    }
+
+    /**
      * @return array{
      *     pages: array<string, Page>,
      *     projects: list<array{slug: string, name: string, headline: string, summary: string}>,
+     *     apps: list<array{slug: string, name: string, kind: string, headline: string, summary: string, trial_days: int}>,
      *     posts: list<array{slug: string, title: string, summary: string, topic: string, date: string}>,
      * }
      */

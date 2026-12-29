@@ -13,6 +13,7 @@ export const tints = [
     'color-mix(in srgb, var(--site-deep) 13%, var(--site-bg))',
     'color-mix(in srgb, var(--site-highlight) 24%, var(--site-bg))',
     'color-mix(in srgb, var(--site-accent) 13%, var(--site-bg))',
+    'color-mix(in srgb, var(--site-deep) 13%, var(--site-bg))',
 ];
 
 export function ProjectCard({
@@ -88,8 +89,8 @@ export function ProjectCard({
 }
 
 export default function Work() {
-    const featured = projects.slice(0, 2);
-    const others = projects.slice(2);
+    const featured = projects.slice(0, 3);
+    const others = projects.slice(3);
 
     return (
         <section
@@ -99,10 +100,10 @@ export default function Work() {
             <Reveal className="max-w-[720px]">
                 <RisingTitle
                     className="site-title text-[clamp(2rem,4.6vw,3.75rem)]"
-                    text="Projects that are *live today*"
+                    text="Projects that are *at work today*"
                 />
                 <p className="mt-5 text-lg">
-                    Two business systems and two client websites, all designed
+                    Three business systems and two client websites, all designed
                     and built by us.
                 </p>
             </Reveal>
@@ -128,7 +129,7 @@ export default function Work() {
                     >
                         <ProjectCard
                             project={project}
-                            tint={tints[index + 2]}
+                            tint={tints[index + 3]}
                         />
                     </Reveal>
                 ))}

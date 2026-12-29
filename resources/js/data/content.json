@@ -2,11 +2,15 @@
     "pages": {
         "/": {
             "title": "System design, software development, SEO and marketing",
-            "description": "SoftConverts designs software systems, builds web and mobile products, and brings customers to them with SEO and marketing. See four projects that are live today."
+            "description": "SoftConverts designs software systems, builds web and mobile products, and brings customers to them with SEO and marketing. See the projects we have built."
         },
         "/products": {
             "title": "Products",
-            "description": "Software already at work: EstateCamp for staff accommodation, its AI assistant ECScout, and Abbasi Poultry Services for poultry supply."
+            "description": "Software already at work: EstateCamp for staff accommodation, its AI assistant ECScout, Abbasi Poultry Services for poultry supply, and StationeryDesk for shops."
+        },
+        "/apps": {
+            "title": "Desktop apps",
+            "description": "Software from SoftConverts that you install on your own computer and use without the internet. Download it for Windows or Ubuntu and try it free for 7 days."
         },
         "/services": {
             "title": "Services",
@@ -51,6 +55,12 @@
             "summary": "Vendor rates, customer orders, drivers, payments and stock in one system for a poultry supplier in Pakistan, in English and Urdu."
         },
         {
+            "slug": "stationerydesk",
+            "name": "StationeryDesk",
+            "headline": "A whole shop on one computer, without the internet",
+            "summary": "A desktop app for shops that sell books, uniforms, sports items and gas: sales, stock, credit, reports and a daily backup, on Windows and Ubuntu."
+        },
+        {
             "slug": "sds-real-estate",
             "name": "SDS Real Estate",
             "headline": "A Dubai agency its clients can search",
@@ -61,6 +71,16 @@
             "name": "Medz-Solutions",
             "headline": "A medical billing company, explained clearly",
             "summary": "A marketing website for a US medical billing company, with its own blog, careers pages and consultation booking."
+        }
+    ],
+    "apps": [
+        {
+            "slug": "stationerydesk",
+            "name": "StationeryDesk",
+            "kind": "Shop management software",
+            "headline": "Run your shop from one screen",
+            "summary": "Sales, stock, uniforms by size, gas cylinders, credit, reports and a daily backup. It works on your own computer, without the internet.",
+            "trial_days": 7
         }
     ],
     "posts": [

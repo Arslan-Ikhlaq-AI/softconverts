@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ProjectEnquiryController;
+use App\Http\Controllers\Site\AccountController;
+use App\Http\Controllers\Site\DesktopAppController;
 use App\Support\SiteContent;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -17,6 +19,19 @@ Route::inertia('work', 'site/work')->name('work');
 Route::get('work/{project}', fn (string $project) => Inertia::render('site/case-study', ['slug' => $project]))
     ->whereIn('project', SiteContent::slugs('projects'))
     ->name('work.show');
+
+Route::inertia('apps', 'site/apps')->name('apps');
+Route::whereIn('app', SiteContent::slugs('apps'))->controller(DesktopAppController::class)->group(function () {
+    Route::get('apps/{app}', 'show')->name('apps.show');
+    Route::get('apps/{app}/download/{platform}', 'download')->middleware('auth')->name('apps.download');
+});
+Route::get('downloads/{release}', [DesktopAppController::class, 'file'])
+    ->middleware(['auth', 'throttle:20,1'])
+    ->name('apps.file');
+Route::get('downloads/{release}/for/{user}', [DesktopAppController::class, 'command'])
+    ->middleware(['signed:relative', 'throttle:20,1'])
+    ->name('apps.command');
+Route::get('account', AccountController::class)->middleware('auth')->name('account');
 
 Route::inertia('blog', 'site/blog')->name('blog');
 Route::get('blog/{post}', fn (string $post) => Inertia::render('site/blog-post', ['slug' => $post]))

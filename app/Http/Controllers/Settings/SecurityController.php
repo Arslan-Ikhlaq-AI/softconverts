@@ -37,7 +37,7 @@ class SecurityController extends Controller
                     ->values()
                     ->all()
                 : [],
-            'passwordRules' => Password::defaults()->toPasswordRulesString(),
+            'passwordRules' => ($request->user()->is_admin ? Password::defaults() : Password::min(8)->letters()->numbers())->toPasswordRulesString(),
         ];
 
         if (Features::canManageTwoFactorAuthentication()) {

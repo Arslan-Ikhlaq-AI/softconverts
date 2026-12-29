@@ -8,13 +8,15 @@ use Illuminate\Validation\Rules\Password;
 trait PasswordValidationRules
 {
     /**
+     * A customer only reaches their own keys, so that password may be simpler than an admin's.
+     *
      * Get the validation rules used to validate passwords.
      *
      * @return array<int, Password|ValidationRule|array<mixed>|string>
      */
-    protected function passwordRules(): array
+    protected function passwordRules(bool $customer = false): array
     {
-        return ['required', 'string', Password::default(), 'confirmed'];
+        return ['required', 'string', $customer ? Password::min(8)->letters()->numbers() : Password::default(), 'confirmed'];
     }
 
     /**

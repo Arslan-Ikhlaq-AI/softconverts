@@ -9,6 +9,8 @@ const columns = [
         title: 'Company',
         links: [
             { label: 'Products', href: '/products' },
+            { label: 'Desktop apps', href: '/apps' },
+            { label: 'Customer account', href: '/account' },
             { label: 'Expertise', href: '/expertise' },
             { label: 'Industries', href: '/industries' },
             { label: 'Blog', href: '/blog' },

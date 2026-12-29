@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowRight, CircleCheck, Inbox, MailWarning } from 'lucide-react';
 import AdminPage from '@/components/admin/admin-page';
 import EnquiryList from '@/components/admin/enquiry-list';
+import StatTiles from '@/components/admin/stat-tiles';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -11,9 +12,11 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { timeAgo } from '@/lib/dates';
-import { dashboard } from '@/routes';
+import { dashboard, downloads } from '@/routes';
+import { index as customers } from '@/routes/customers';
 import { edit as emailSettings } from '@/routes/email-settings';
 import { index } from '@/routes/enquiries';
+import { index as licences } from '@/routes/licences';
 import type { EmailSettings, Enquiry } from '@/types';
 
 type Props = {
@@ -23,6 +26,12 @@ type Props = {
         last30Days: number;
         previous30Days: number;
         total: number;
+    };
+    apps: {
+        customers: number;
+        downloads: number;
+        trials: number;
+        active: number;
     };
     services: { label: string; total: number }[];
     recent: Enquiry[];
@@ -69,6 +78,7 @@ function EmailWarning({
 
 export default function Dashboard({
     stats,
+    apps,
     services,
     recent,
     failedEmails,
@@ -100,6 +110,32 @@ export default function Dashboard({
             href: index(),
         },
     ];
+    const appTiles = [
+        {
+            label: 'Licences paid',
+            value: apps.active,
+            note: 'Working now',
+            href: licences({ query: { status: 'active' } }),
+        },
+        {
+            label: 'On trial',
+            value: apps.trials,
+            note: 'Using the app for free',
+            href: licences({ query: { status: 'trial' } }),
+        },
+        {
+            label: 'Customers',
+            value: apps.customers,
+            note: 'With an account',
+            href: customers(),
+        },
+        {
+            label: 'Downloads',
+            value: apps.downloads,
+            note: 'In the last 30 days',
+            href: downloads(),
+        },
+    ];
     const largest = Math.max(1, ...services.map(({ total }) => total));
 
     return (
@@ -124,26 +160,12 @@ export default function Dashboard({
                     />
                 )}
 
-                <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                    {tiles.map(({ label, value, note, href }) => (
-                        <li key={label}>
-                            <Link
-                                href={href}
-                                className="block h-full rounded-xl border bg-card p-5 shadow-sm transition-colors outline-none hover:border-brand focus-visible:ring-[3px] focus-visible:ring-ring"
-                            >
-                                <span className="block text-sm text-muted-foreground">
-                                    {label}
-                                </span>
-                                <span className="mt-2 block text-3xl font-semibold tracking-tight">
-                                    {value.toLocaleString('en')}
-                                </span>
-                                <span className="mt-1 block text-xs text-muted-foreground">
-                                    {note}
-                                </span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                <StatTiles tiles={tiles} />
+
+                <h2 className="mt-2 text-lg font-semibold tracking-tight">
+                    Desktop apps
+                </h2>
+                <StatTiles tiles={appTiles} />
 
                 <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
                     <Card className="gap-0 overflow-hidden py-0">

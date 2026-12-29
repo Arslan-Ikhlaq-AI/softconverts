@@ -2,6 +2,10 @@ export type User = {
     id: number;
     name: string;
     email: string;
+    phone?: string | null;
+    company?: string | null;
+    /** Admins are the SoftConverts team. Everybody else is a customer. */
+    is_admin?: boolean;
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;
@@ -11,6 +15,7 @@ export type User = {
 };
 
 export type Auth = {
+    /** Null for visitors. Pages behind the login can rely on it. */
     user: User;
 };
 

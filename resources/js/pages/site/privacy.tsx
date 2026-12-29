@@ -14,6 +14,20 @@ const sections = [
         ],
     },
     {
+        title: 'Your customer account',
+        paragraphs: [
+            'To download a desktop app you make an account with your name, email address, phone number and the name of your shop. We use it to give you your licence key, to help you, and to talk with you about buying the app.',
+            'For each download we keep the app, the version, the time, your IP address and your browser type, so that we know who uses which version.',
+        ],
+    },
+    {
+        title: 'What our desktop apps send',
+        paragraphs: [
+            'When you enter a licence key, and about once a day while the computer is online, the app sends us the key, the name of your shop, the name of the computer, an anonymous number that identifies it, its system and the app version. We use this to check the licence.',
+            'Your sales, stock, customers and money never leave your computer.',
+        ],
+    },
+    {
         title: 'What is recorded when you visit',
         paragraphs: [
             'While you use the website, our server keeps a short record of your visit that contains your IP address and browser type. We use it to keep the website secure and to stop automated messages. It is not used to build a profile of you.',
@@ -23,7 +37,7 @@ const sections = [
     {
         title: 'Cookies',
         paragraphs: [
-            'The public website sets two cookies. One keeps your visit together while you move between pages, and one protects the contact form against misuse. Both are needed for the website to work and expire after about two hours without activity.',
+            'The public website sets two cookies. One keeps your visit together while you move between pages, and one protects the forms against misuse. Both are needed for the website to work and expire after about two hours without activity. If you choose “Remember me” when you log in, a third cookie keeps you logged in on that computer until you log out.',
         ],
     },
     {
@@ -35,6 +49,7 @@ const sections = [
     {
         title: 'How long we keep it',
         paragraphs: [
+            'We keep your account, downloads and licence keys while you use our apps, and records of payments for as long as the law requires.',
             'We keep your message for as long as we need it to answer you and, if we work together, for as long as that work and our legal duties require. You can ask us to delete it earlier.',
         ],
     },
@@ -50,7 +65,7 @@ export default function Privacy() {
                 title="Privacy policy"
                 text="What we store when you visit this website or write to us, why we need it, and how to have it removed."
             >
-                <p>Last updated 16 December 2026</p>
+                <p>Last updated 30 December 2026</p>
             </PageIntro>
 
             <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 lg:py-24">

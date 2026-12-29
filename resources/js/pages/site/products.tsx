@@ -8,6 +8,8 @@ import Reveal from '@/components/site/reveal';
 import RisingTitle from '@/components/site/rising-title';
 import { products } from '@/data/site';
 import { cn } from '@/lib/utils';
+import { apps as appsPage } from '@/routes';
+import { show as showApp } from '@/routes/apps';
 import { show } from '@/routes/work';
 
 export default function Products() {
@@ -16,13 +18,16 @@ export default function Products() {
             <PageIntro
                 page="Products"
                 title="Software that is *already at work*"
-                text="EstateCamp runs staff accommodation in the UAE, with ECScout as its assistant. Abbasi Poultry Services runs a poultry supply business in Pakistan. All three are live today."
+                text="EstateCamp runs staff accommodation in the UAE, with ECScout as its assistant. Abbasi Poultry Services runs a poultry supply business in Pakistan. StationeryDesk runs a shop, and you can download it."
             >
                 <PillLink href="#estatecamp" variant="gold">
                     See EstateCamp
                 </PillLink>
                 <PillLink href="#abbasi-poultry" variant="ghost">
                     See Abbasi Poultry
+                </PillLink>
+                <PillLink href={appsPage().url} variant="ghost">
+                    Desktop apps
                 </PillLink>
             </PageIntro>
 
@@ -39,6 +44,7 @@ export default function Products() {
                             shot,
                             project,
                             steps,
+                            app,
                         },
                         index,
                     ) => (
@@ -84,13 +90,19 @@ export default function Products() {
                                         </li>
                                     ))}
                                 </ul>
-                                <PillLink
-                                    href={show(project.slug).url}
-                                    variant="outline"
-                                    className="mt-8"
-                                >
-                                    Read the case study
-                                </PillLink>
+                                <div className="mt-8 flex flex-wrap gap-3">
+                                    {app && (
+                                        <PillLink href={showApp(app).url}>
+                                            Try it free
+                                        </PillLink>
+                                    )}
+                                    <PillLink
+                                        href={show(project.slug).url}
+                                        variant="outline"
+                                    >
+                                        Read the case study
+                                    </PillLink>
+                                </div>
                             </Reveal>
                             {steps && (
                                 <div className="pt-6 lg:col-span-12 lg:pt-12">
