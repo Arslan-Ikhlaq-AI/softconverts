@@ -53,3 +53,6 @@ Route::get('robots.txt', fn () => response("User-agent: *\nDisallow:\n\nSitemap:
 
 require __DIR__.'/admin.php';
 require __DIR__.'/settings.php';
+
+// Runs for unknown addresses too, so that the error handling knows who is logged in
+Route::fallback(fn () => abort(404));

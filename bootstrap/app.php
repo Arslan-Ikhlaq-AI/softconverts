@@ -8,6 +8,8 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -31,4 +33,18 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Whoever is logged in is taken back to their own start page. Visitors and
+        // search engines still see the error page, with its real status.
+        $exceptions->render(function (NotFoundHttpException|AccessDeniedHttpException $e, Request $request) {
+            $user = $request->hasSession() ? $request->user() : null;
+            $isPage = $request->isMethod('GET') && ! $request->is('api/*')
+                && ($request->hasHeader('X-Inertia') || str_contains((string) $request->header('Accept'), 'text/html'));
+
+            if ($user === null || ! $isPage || $request->routeIs('home', 'dashboard') && $user->is_admin) {
+                return null;
+            }
+
+            return redirect()->route($user->is_admin ? 'dashboard' : 'home');
+        });
     })->create();

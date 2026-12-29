@@ -17,7 +17,8 @@ test('only admins can open the admin panel', function (string $method, string $r
     $this->call($method, $url)->assertRedirect(route('login'));
 
     $this->actingAs(User::factory()->create());
-    $this->call($method, $url)->assertForbidden();
+    $response = $this->call($method, $url);
+    $method === 'GET' ? $response->assertRedirect(route('home')) : $response->assertForbidden();
 
     expect(ProjectEnquiry::where('status', '!=', 'new')->exists())->toBeFalse();
 })->with([
@@ -52,7 +53,7 @@ test('whoever signs up on the website is never an admin', function () {
     ])->assertSessionHasNoErrors();
 
     expect(User::sole()->is_admin)->toBeFalse();
-    $this->get(route('dashboard'))->assertForbidden();
+    $this->get(route('dashboard'))->assertRedirect(route('home'));
 });
 
 test('a command creates an admin who can sign in', function () {

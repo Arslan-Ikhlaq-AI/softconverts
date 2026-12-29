@@ -43,7 +43,7 @@ export function AppSidebar() {
     const isAdmin = Boolean(auth.user.is_admin);
 
     return (
-        <Sidebar collapsible="icon" variant="inset">
+        <Sidebar collapsible="icon">
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>

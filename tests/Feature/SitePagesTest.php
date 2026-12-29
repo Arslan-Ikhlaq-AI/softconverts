@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use App\Support\SiteContent;
 use Inertia\Testing\AssertableInertia;
 
@@ -65,6 +66,12 @@ test('a missing page shows the branded error page', function () {
         ->assertSee('This page does not exist')
         ->assertSee('Go to the home page');
 });
+
+test('a wrong address takes a customer to the home page and an admin to the dashboard', function (string $url) {
+    $this->actingAs(User::factory()->create())->get($url)->assertRedirect(route('home'));
+    $this->actingAs(User::factory()->admin()->create())->get($url)->assertRedirect(route('dashboard'));
+    $this->get($url, ['Accept' => 'image/webp,*/*'])->assertNotFound();
+})->with(['/not-a-page', '/work/unknown', '/admin/licences/999', '/a/b/c']);
 
 test('every response carries the security headers', function () {
     $this->get('/')
