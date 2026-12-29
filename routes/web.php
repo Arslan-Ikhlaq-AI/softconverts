@@ -16,11 +16,14 @@ Route::inertia('contact', 'site/contact')->name('contact');
 Route::inertia('privacy', 'site/privacy')->name('privacy');
 
 Route::inertia('work', 'site/work')->name('work');
+Route::permanentRedirect('work/stationerydesk', '/work/soft-stationery');
 Route::get('work/{project}', fn (string $project) => Inertia::render('site/case-study', ['slug' => $project]))
     ->whereIn('project', SiteContent::slugs('projects'))
     ->name('work.show');
 
 Route::inertia('apps', 'site/apps')->name('apps');
+// Its name on the day it was first published
+Route::permanentRedirect('apps/stationerydesk', '/apps/soft-stationery');
 Route::whereIn('app', SiteContent::slugs('apps'))->controller(DesktopAppController::class)->group(function () {
     Route::get('apps/{app}', 'show')->name('apps.show');
     Route::get('apps/{app}/download/{platform}', 'download')->middleware('auth')->name('apps.download');

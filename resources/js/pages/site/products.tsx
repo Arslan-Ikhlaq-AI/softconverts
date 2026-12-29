@@ -18,7 +18,7 @@ export default function Products() {
             <PageIntro
                 page="Products"
                 title="Software that is *already at work*"
-                text="EstateCamp runs staff accommodation in the UAE, with ECScout as its assistant. Abbasi Poultry Services runs a poultry supply business in Pakistan. StationeryDesk runs a shop, and you can download it."
+                text="EstateCamp runs staff accommodation in the UAE, with ECScout as its assistant. Abbasi Poultry Services runs a poultry supply business in Pakistan. Soft Stationery runs a shop, and you can download it."
             >
                 <PillLink href="#estatecamp" variant="gold">
                     See EstateCamp

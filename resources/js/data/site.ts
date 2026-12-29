@@ -53,7 +53,7 @@ const poultryShot = (name: string, alt: string) =>
     shot(`poultry-${name}`, alt, 925);
 
 const deskShot = (name: string, alt: string) =>
-    shot(`stationerydesk-${name}`, alt, 925);
+    shot(`soft-stationery-${name}`, alt, 925);
 
 /** The name, headline and summary of each project are in content.json. */
 const details: Record<
@@ -169,14 +169,14 @@ const details: Record<
             ),
         ],
     },
-    stationerydesk: {
+    'soft-stationery': {
         kind: 'Shop management software for Windows and Ubuntu',
         industry: 'Shops and retail',
         region: 'Pakistan',
         challenge:
             'A shop that sells books, uniforms, sports items and gas often keeps a register for each. Nobody can say quickly what is in stock, who still has to pay, or what the day really earned.',
         solution:
-            'StationeryDesk keeps the whole shop on one computer. Every sale updates the stock, the customer’s balance and the day’s profit, and a backup is written by itself. It keeps working when the internet does not.',
+            'Soft Stationery keeps the whole shop on one computer. Every sale updates the stock, the customer’s balance and the day’s profit, and a backup is written by itself. It keeps working when the internet does not.',
         features: [
             {
                 title: 'Sales at the counter',
@@ -239,7 +239,7 @@ const details: Record<
         ],
         cover: deskShot(
             'home',
-            'StationeryDesk home screen with sales, profit, stock and a chart of the last 14 days',
+            'Soft Stationery home screen with sales, profit, stock and a chart of the last 14 days',
         ),
         gallery: [
             deskShot('sizes', 'Uniforms and shoes with the stock of each size'),
@@ -457,7 +457,7 @@ export const projects: Project[] = content.projects.map((project) => ({
     ...details[project.slug],
 }));
 
-export const [estateCamp, poultry, stationeryDesk, sds, medz] = projects;
+export const [estateCamp, poultry, softStationery, sds, medz] = projects;
 
 export const showcase = [
     {
@@ -475,11 +475,11 @@ export const showcase = [
         shot: poultry.cover,
     },
     {
-        label: 'StationeryDesk',
+        label: 'Soft Stationery',
         icon: Store,
         caption: 'Desktop app for shops',
-        project: stationeryDesk,
-        shot: stationeryDesk.cover,
+        project: softStationery,
+        shot: softStationery.cover,
     },
     {
         label: 'SDS Real Estate',
@@ -553,21 +553,21 @@ export const products = [
         steps: poultry.steps,
     },
     {
-        id: 'stationerydesk',
-        name: stationeryDesk.name,
-        kind: stationeryDesk.kind,
-        title: stationeryDesk.headline,
-        text: stationeryDesk.solution,
+        id: 'soft-stationery',
+        name: softStationery.name,
+        kind: softStationery.kind,
+        title: softStationery.headline,
+        text: softStationery.solution,
         points: [
             'Sales, stock, credit and profit together',
             'Uniforms by size and gas by the cylinder',
             'Works without the internet',
             'Free to try for 7 days',
         ],
-        shot: stationeryDesk.cover,
-        project: stationeryDesk,
+        shot: softStationery.cover,
+        project: softStationery,
         /** Has its own page with the download. */
-        app: 'stationerydesk',
+        app: 'soft-stationery',
     },
 ];
 

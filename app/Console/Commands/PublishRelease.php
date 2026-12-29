@@ -12,7 +12,7 @@ use Illuminate\Console\Command;
 /**
  * For installers that are too large to upload in the admin panel.
  */
-#[Signature('apps:release {app : Such as stationerydesk} {version : Such as 2.1.0} {file : The .exe or .deb on this server}')]
+#[Signature('apps:release {app : Such as soft-stationery} {version : Such as 2.2.0} {file : The .exe or .deb on this server}')]
 #[Description('Publish an installer of a desktop app for download')]
 class PublishRelease extends Command
 {
@@ -34,7 +34,7 @@ class PublishRelease extends Command
         $error = match (true) {
             SiteContent::app((string) $app) === null => "There is no app called {$app}.",
             ! is_file((string) $file) => "{$file} was not found.",
-            ! preg_match('/^\d+(\.\d+){1,3}$/', (string) $version) => 'Write the version like 2.1.0.',
+            ! preg_match('/^\d+(\.\d+){1,3}$/', (string) $version) => 'Write the version like 2.2.0.',
             Release::where(['app' => $app, 'platform' => $platform, 'version' => $version])->exists() => "Version {$version} is already published for {$platform->label()}.",
             default => null,
         };

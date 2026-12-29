@@ -32,7 +32,7 @@ function publish(Platform $platform = Platform::Windows, string $version = '2.1.
     $file = (string) tempnam(sys_get_temp_dir(), 'app');
     file_put_contents($file, 'installer');
 
-    return tap(Release::publish('stationerydesk', $platform, $version, $file), fn () => unlink($file));
+    return tap(Release::publish('soft-stationery', $platform, $version, $file), fn () => unlink($file));
 }
 
 /**
@@ -59,30 +59,36 @@ function claims(string $token): array
 test('anybody can read about an app, but only customers get the file', function () {
     $release = publish();
 
-    $this->get(route('apps.show', 'stationerydesk'))->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
+    $this->get(route('apps.show', 'soft-stationery'))->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
         ->component('site/app')->where('releases.0.version', '2.1.0')->missing('releases.0.path'));
     $this->get('/apps/no-such-app')->assertNotFound();
 
-    $this->get(route('apps.download', ['stationerydesk', 'windows']))->assertRedirect(route('login'));
+    $this->get(route('apps.download', ['soft-stationery', 'windows']))->assertRedirect(route('login'));
     $this->get(route('apps.file', $release))->assertRedirect(route('login'));
     expect(Download::count())->toBe(0)->and(Licence::count())->toBe(0);
 });
 
+test('the addresses with the old name still work', function () {
+    $this->get('/apps/stationerydesk')->assertRedirect('/apps/soft-stationery');
+    $this->get('/work/stationerydesk')->assertRedirect('/work/soft-stationery');
+    $this->get('/work/soft-stationery')->assertOk();
+});
+
 test('a visitor registers, returns to the download and gets one trial key', function () {
     $release = publish();
-    $this->get(route('apps.download', ['stationerydesk', 'windows']));
+    $this->get(route('apps.download', ['soft-stationery', 'windows']));
 
     $this->post('/register', [
         'name' => 'Ali Raza', 'email' => 'ALI@example.com', 'phone' => '0300 1234567', 'company' => 'Ali Book Shop',
         'password' => 'bookshop1', 'password_confirmation' => 'bookshop1',
-    ])->assertRedirect(route('apps.download', ['stationerydesk', 'windows']));
+    ])->assertRedirect(route('apps.download', ['soft-stationery', 'windows']));
 
-    $this->get(route('apps.download', ['stationerydesk', 'windows']))->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
+    $this->get(route('apps.download', ['soft-stationery', 'windows']))->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
         ->where('licence.key', Licence::sole()->key)->where('licence.status', 'unused')->where('command', null));
-    $this->get(route('apps.download', ['stationerydesk', 'windows']));
+    $this->get(route('apps.download', ['soft-stationery', 'windows']));
     expect(Licence::count())->toBe(1)->and(Licence::sole()->key)->toMatch('/^SC(-[A-Z0-9]{4}){4}$/');
 
-    $this->get(route('apps.file', $release))->assertDownload('stationerydesk-2.1.0.exe');
+    $this->get(route('apps.file', $release))->assertDownload('soft-stationery-2.1.0.exe');
     $this->get(route('apps.file', $release), ['Range' => 'bytes=4-8']);
     expect(Download::sole())->via->toBe('website')->platform->toBe(Platform::Windows)->user->company->toBe('Ali Book Shop');
 });
@@ -96,12 +102,12 @@ test('the Linux command downloads without a browser and stops working when chang
     $user = User::factory()->create();
     publish(Platform::Linux);
 
-    $command = $this->actingAs($user)->get(route('apps.download', ['stationerydesk', 'linux']))->inertiaProps('command');
+    $command = $this->actingAs($user)->get(route('apps.download', ['soft-stationery', 'linux']))->inertiaProps('command');
     expect($command)->toContain('sudo apt install');
     $url = Str::between($command, '"', '"');
     auth()->logout();
 
-    $this->get($url)->assertDownload('stationerydesk-2.1.0.deb');
+    $this->get($url)->assertDownload('soft-stationery-2.1.0.deb');
     expect(Download::sole())->via->toBe('command')->user_id->toBe($user->id);
 
     $this->get(str_replace("/for/{$user->id}", '/for/999', $url))->assertForbidden();
@@ -200,9 +206,9 @@ test('an admin creates a licence for a customer or for nobody in particular', fu
     $this->actingAs(User::factory()->admin()->create());
     $customer = User::factory()->create(['email' => 'shop@example.com']);
 
-    $this->post(route('licences.store'), ['app' => 'stationerydesk', 'email' => 'Shop@example.com', 'max_devices' => 2, 'amount' => 100000])->assertSessionHasNoErrors();
-    $this->post(route('licences.store'), ['app' => 'stationerydesk', 'max_devices' => 1, 'note' => 'Cash, by phone'])->assertSessionHasNoErrors();
-    $this->post(route('licences.store'), ['app' => 'stationerydesk', 'email' => 'nobody@example.com', 'max_devices' => 1])->assertSessionHasErrors('email');
+    $this->post(route('licences.store'), ['app' => 'soft-stationery', 'email' => 'Shop@example.com', 'max_devices' => 2, 'amount' => 100000])->assertSessionHasNoErrors();
+    $this->post(route('licences.store'), ['app' => 'soft-stationery', 'max_devices' => 1, 'note' => 'Cash, by phone'])->assertSessionHasNoErrors();
+    $this->post(route('licences.store'), ['app' => 'soft-stationery', 'email' => 'nobody@example.com', 'max_devices' => 1])->assertSessionHasErrors('email');
 
     expect(Licence::oldest('id')->first())->user_id->toBe($customer->id)->max_devices->toBe(2)->and(Licence::count())->toBe(2);
 });
@@ -227,7 +233,7 @@ test('the admin pages list customers, licences, downloads and versions', functio
 test('an admin uploads and deletes a version, and downloads stay in the history', function () {
     $this->actingAs(User::factory()->admin()->create());
     $upload = fn (string $name, string $platform) => $this->post(route('releases.store'), [
-        'app' => 'stationerydesk', 'platform' => $platform, 'version' => '2.2.0', 'file' => UploadedFile::fake()->create($name, 20),
+        'app' => 'soft-stationery', 'platform' => $platform, 'version' => '2.2.0', 'file' => UploadedFile::fake()->create($name, 20),
     ]);
 
     $upload('app.deb', 'windows')->assertSessionHasErrors('file');
@@ -254,9 +260,9 @@ test('a command publishes an installer that is already on the server', function 
     $file = sys_get_temp_dir().'/publish-test.deb';
     file_put_contents($file, 'installer');
 
-    $this->artisan('apps:release', ['app' => 'stationerydesk', 'version' => '2.1.0', 'file' => $file])->assertSuccessful();
-    $this->artisan('apps:release', ['app' => 'stationerydesk', 'version' => '2.1.0', 'file' => $file])->assertFailed();
-    $this->artisan('apps:release', ['app' => 'stationerydesk', 'version' => '2.2.0', 'file' => '/missing.deb'])->assertFailed();
+    $this->artisan('apps:release', ['app' => 'soft-stationery', 'version' => '2.1.0', 'file' => $file])->assertSuccessful();
+    $this->artisan('apps:release', ['app' => 'soft-stationery', 'version' => '2.1.0', 'file' => $file])->assertFailed();
+    $this->artisan('apps:release', ['app' => 'soft-stationery', 'version' => '2.2.0', 'file' => '/missing.deb'])->assertFailed();
     unlink($file);
 
     expect(Release::sole()->platform)->toBe(Platform::Linux);

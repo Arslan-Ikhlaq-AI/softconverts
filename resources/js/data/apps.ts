@@ -1,6 +1,6 @@
 import content from '@/data/content.json';
 import type { Shot, WorkStep } from '@/data/site';
-import { stationeryDesk } from '@/data/site';
+import { softStationery } from '@/data/site';
 
 export type Platform = 'windows' | 'linux';
 
@@ -16,10 +16,10 @@ const details: Record<
     string,
     Omit<DesktopApp, keyof (typeof content.apps)[number]>
 > = {
-    stationerydesk: {
-        cover: stationeryDesk.cover,
-        features: stationeryDesk.features,
-        steps: stationeryDesk.steps ?? [],
+    'soft-stationery': {
+        cover: softStationery.cover,
+        features: softStationery.features,
+        steps: softStationery.steps ?? [],
         requirements: {
             windows: 'Windows 10 or 11, 64-bit',
             linux: 'Ubuntu 22.04 or newer, 64-bit',

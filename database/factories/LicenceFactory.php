@@ -14,7 +14,7 @@ class LicenceFactory extends Factory
 {
     public function definition(): array
     {
-        return ['user_id' => User::factory(), 'app' => 'stationerydesk', 'kind' => LicenceKind::Trial, 'trial_days' => 7];
+        return ['user_id' => User::factory(), 'app' => 'soft-stationery', 'kind' => LicenceKind::Trial, 'trial_days' => 7];
     }
 
     public function full(): static

@@ -6,7 +6,7 @@
         },
         "/products": {
             "title": "Products",
-            "description": "Software already at work: EstateCamp for staff accommodation, its AI assistant ECScout, Abbasi Poultry Services for poultry supply, and StationeryDesk for shops."
+            "description": "Software already at work: EstateCamp for staff accommodation, its AI assistant ECScout, Abbasi Poultry Services for poultry supply, and Soft Stationery for shops."
         },
         "/apps": {
             "title": "Desktop apps",
@@ -55,8 +55,8 @@
             "summary": "Vendor rates, customer orders, drivers, payments and stock in one system for a poultry supplier in Pakistan, in English and Urdu."
         },
         {
-            "slug": "stationerydesk",
-            "name": "StationeryDesk",
+            "slug": "soft-stationery",
+            "name": "Soft Stationery",
             "headline": "A whole shop on one computer, without the internet",
             "summary": "A desktop app for shops that sell books, uniforms, sports items and gas: sales, stock, credit, reports and a daily backup, on Windows and Ubuntu."
         },
@@ -75,8 +75,8 @@
     ],
     "apps": [
         {
-            "slug": "stationerydesk",
-            "name": "StationeryDesk",
+            "slug": "soft-stationery",
+            "name": "Soft Stationery",
             "kind": "Shop management software",
             "headline": "Run your shop from one screen",
             "summary": "Sales, stock, uniforms by size, gas cylinders, credit, reports and a daily backup. It works on your own computer, without the internet.",
