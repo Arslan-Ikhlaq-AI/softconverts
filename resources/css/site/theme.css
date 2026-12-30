@@ -1,0 +1,62 @@
+/*
+ * SoftConverts website theme.
+ *
+ * Every colour, font and corner radius of the public site comes from here.
+ * To re-theme the site, change these values only: the buttons, cursor, logo,
+ * moving background and cards all read them.
+ */
+.site {
+    /* Base */
+    --site-bg: #ffffff;
+    --site-bg-soft: #f6f5f2;
+    --site-line: #e5e2db;
+    --site-heading: #141414;
+    --site-text: #57544d;
+
+    /* Brand colour on white: icons, details and large text */
+    --site-accent: #946d28;
+    /* Same colour, darker, for small text on white */
+    --site-accent-text: #7a5a1f;
+    --site-on-accent: #ffffff;
+    /* The bright gold: main buttons, and text on dark sections */
+    --site-highlight: #d9b168;
+
+    /* Supporting colour: dark sections and cards */
+    --site-deep: #0d0d0e;
+    --site-deep-raised: #1d1c1a;
+    --site-deep-line: rgb(255 255 255 / 0.12);
+    --site-on-deep: #ffffff;
+    --site-on-deep-muted: #a9a59b;
+    --site-on-deep-accent: #d9b168;
+    /* Moving lines on dark sections */
+    --site-on-deep-line: #c79d52;
+
+    /* The expertise page: from the dark top, through gold, to white */
+    --site-dawn: linear-gradient(
+        180deg,
+        var(--site-deep) 0%,
+        #2a2012 16%,
+        #7a5a1f 34%,
+        #cfa75c 52%,
+        #f0deb5 70%,
+        var(--site-bg) 92%
+    );
+
+    /* The four stacking service cards: background and text */
+    --site-card-1: linear-gradient(100deg, #0d0d0e 25%, #373024);
+    --site-card-1-text: #ffffff;
+    --site-card-2: linear-gradient(100deg, #2b2b2d 25%, #59564f);
+    --site-card-2-text: #ffffff;
+    --site-card-3: linear-gradient(100deg, #664a1b 25%, #a27a35);
+    --site-card-3-text: #ffffff;
+    --site-card-4: linear-gradient(100deg, #e4c688 25%, #f6ead0);
+    --site-card-4-text: #2a1f0a;
+
+    /* Shape */
+    --site-radius-card: 32px;
+    --site-radius-media: 18px;
+    --site-radius-button: 100px;
+
+    /* Type */
+    --site-font: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
