@@ -49,4 +49,22 @@ trait ProfileValidationRules
                 : Rule::unique(User::class)->ignore($userId),
         ];
     }
+
+    /**
+     * What a customer tells about the shop: the rules, the messages and the names of the fields.
+     * The shop is optional. The phone number is needed only from who registers with the form.
+     *
+     * @return array{array<string, list<string>>, array<string, string>, array<string, string>}
+     */
+    protected function shopRules(bool $phone = true): array
+    {
+        return [
+            [
+                'phone' => [$phone ? 'required' : 'nullable', 'string', 'min:7', 'max:40', 'regex:/^[0-9+() \-]+$/'],
+                'company' => ['nullable', 'string', 'max:255'],
+            ],
+            ['phone.regex' => 'Enter a phone number, such as 0300 1234567.'],
+            ['company' => 'shop or company name'],
+        ];
+    }
 }

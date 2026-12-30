@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DownloadController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\EnquiryEmailController;
 use App\Http\Controllers\Admin\EnquiryReplyController;
+use App\Http\Controllers\Admin\GoogleSettingController;
 use App\Http\Controllers\Admin\LicenceController;
 use App\Http\Controllers\Admin\MailSettingController;
 use App\Http\Controllers\Admin\ReleaseController;
@@ -36,11 +37,18 @@ Route::middleware(['auth', 'can:access-admin'])->group(function () {
 
         Route::get('customers', [CustomerController::class, 'index'])->name('customers.index');
         Route::get('customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
+        Route::put('customers/{customer}/password', [CustomerController::class, 'password'])->name('customers.password');
         Route::get('downloads', DownloadController::class)->name('downloads');
 
         Route::get('releases', [ReleaseController::class, 'index'])->name('releases.index');
         Route::post('releases', [ReleaseController::class, 'store'])->name('releases.store');
         Route::delete('releases/{release}', [ReleaseController::class, 'destroy'])->name('releases.destroy');
+
+        Route::controller(GoogleSettingController::class)->name('google-settings.')->group(function () {
+            Route::get('google-settings', 'edit')->name('edit');
+            Route::put('google-settings', 'update')->name('update');
+            Route::delete('google-settings', 'destroy')->name('destroy');
+        });
 
         Route::get('email-settings', [MailSettingController::class, 'edit'])->name('email-settings.edit');
         Route::put('email-settings', [MailSettingController::class, 'update'])->name('email-settings.update');

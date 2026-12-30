@@ -26,21 +26,22 @@ class RegisterCustomer implements CreatesNewUsers
             throw ValidationException::withMessages(['email' => 'Too many accounts were made from here. Please try again in an hour.']);
         }
 
+        [$rules, $messages, $names] = $this->shopRules();
+
         $input = Validator::make($input, [
             ...$this->profileRules(),
-            'phone' => ['required', 'string', 'min:7', 'max:40', 'regex:/^[0-9+() \-]+$/'],
-            'company' => ['required', 'string', 'max:255'],
+            ...$rules,
             'password' => $this->passwordRules(customer: true),
         ], [
-            'phone.regex' => 'Enter a phone number, such as 0300 1234567.',
+            ...$messages,
             'email.unique' => 'This email address already has an account. Log in instead.',
-        ], ['company' => 'shop or company name'])->validate();
+        ], $names)->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'phone' => $input['phone'],
-            'company' => $input['company'],
+            'company' => $input['company'] ?? null,
             'password' => $input['password'],
         ]);
     }

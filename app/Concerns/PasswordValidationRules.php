@@ -14,9 +14,9 @@ trait PasswordValidationRules
      *
      * @return array<int, Password|ValidationRule|array<mixed>|string>
      */
-    protected function passwordRules(bool $customer = false): array
+    protected function passwordRules(bool $customer = false, bool $confirmed = true): array
     {
-        return ['required', 'string', $customer ? Password::min(8)->letters()->numbers() : Password::default(), 'confirmed'];
+        return ['required', 'string', $customer ? Password::min(8)->letters()->numbers() : Password::default(), ...($confirmed ? ['confirmed'] : [])];
     }
 
     /**

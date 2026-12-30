@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\ProjectEnquiryController;
 use App\Http\Controllers\Site\AccountController;
+use App\Http\Controllers\Site\AccountDetailsController;
 use App\Http\Controllers\Site\DesktopAppController;
+use App\Http\Controllers\Site\GoogleLoginController;
 use App\Support\SiteContent;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -35,6 +37,14 @@ Route::get('downloads/{release}/for/{user}', [DesktopAppController::class, 'comm
     ->middleware(['signed:relative', 'throttle:20,1'])
     ->name('apps.command');
 Route::get('account', AccountController::class)->middleware('auth')->name('account');
+Route::middleware('auth')->controller(AccountDetailsController::class)->group(function () {
+    Route::get('account/details', 'edit')->name('account.details.edit');
+    Route::put('account/details', 'update')->name('account.details.update');
+});
+Route::middleware(['guest', 'throttle:20,1'])->controller(GoogleLoginController::class)->group(function () {
+    Route::get('auth/google', 'redirect')->name('google.redirect');
+    Route::get('auth/google/callback', 'callback')->name('google.callback');
+});
 
 Route::inertia('blog', 'site/blog')->name('blog');
 Route::get('blog/{post}', fn (string $post) => Inertia::render('site/blog-post', ['slug' => $post]))

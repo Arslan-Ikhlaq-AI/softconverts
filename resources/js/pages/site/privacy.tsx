@@ -16,7 +16,8 @@ const sections = [
     {
         title: 'Your customer account',
         paragraphs: [
-            'To download a desktop app you make an account with your name, email address, phone number and the name of your shop. We use it to give you your licence key, to help you, and to talk with you about buying the app.',
+            'To download a desktop app you make an account with your name, email address, phone number and, if you like, the name of your shop. We use it to give you your licence key, to help you, and to talk with you about buying the app.',
+            'If you log in with Google, Google tells us your name, your email address and the number of your Google account. We do not see your Google password, and we do not read anything else in your account.',
             'For each download we keep the app, the version, the time, your IP address and your browser type, so that we know who uses which version.',
         ],
     },

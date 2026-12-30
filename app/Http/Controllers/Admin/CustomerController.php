@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Concerns\PasswordValidationRules;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class CustomerController extends Controller
 {
+    use PasswordValidationRules;
+
     public function index(Request $request): Response
     {
         $search = $request->string('search')->trim()->value();
@@ -29,8 +33,23 @@ class CustomerController extends Controller
     public function show(User $customer): Response
     {
         return Inertia::render('customers/show', [
-            'customer' => $customer->load('licences')->only(['id', 'name', 'email', 'phone', 'company', 'email_verified_at', 'created_at', 'licences']),
+            'customer' => $customer->load('licences')->only(['id', 'name', 'email', 'phone', 'company', 'email_verified_at', 'created_at', 'has_password', 'licences']) + ['google' => $customer->google_id !== null],
             'downloads' => $customer->downloads()->latest('id')->limit(50)->get(),
         ]);
+    }
+
+    /**
+     * A new password for the website, for a customer who is locked out. Only customers: the
+     * team changes its own passwords.
+     */
+    public function password(Request $request, User $customer): RedirectResponse
+    {
+        abort_if($customer->is_admin, 404);
+
+        $customer->changePassword($request->validate(['password' => $this->passwordRules(customer: true, confirmed: false)])['password']);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Password changed. Now send it to the customer.']);
+
+        return back();
     }
 }

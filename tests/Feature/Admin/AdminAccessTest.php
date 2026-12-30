@@ -9,7 +9,7 @@ test('only admins can open the admin panel', function (string $method, string $r
     $url = route($route, match (true) {
         str_starts_with($route, 'enquiries.') => ProjectEnquiry::factory()->create(),
         in_array($route, ['licences.show', 'licences.update', 'licences.extend', 'licences.block']) => Licence::factory()->create(),
-        $route === 'customers.show' => User::factory()->create(),
+        in_array($route, ['customers.show', 'customers.password']) => User::factory()->create(),
         $route === 'releases.destroy' => Release::factory()->create(),
         default => [],
     });
@@ -40,6 +40,10 @@ test('only admins can open the admin panel', function (string $method, string $r
     ['PUT', 'licences.block'],
     ['GET', 'customers.index'],
     ['GET', 'customers.show'],
+    ['PUT', 'customers.password'],
+    ['GET', 'google-settings.edit'],
+    ['PUT', 'google-settings.update'],
+    ['DELETE', 'google-settings.destroy'],
     ['GET', 'downloads'],
     ['GET', 'releases.index'],
     ['POST', 'releases.store'],

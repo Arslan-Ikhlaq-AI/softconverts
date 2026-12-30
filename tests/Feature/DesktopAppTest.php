@@ -95,7 +95,7 @@ test('a visitor registers, returns to the download and gets one trial key', func
 
 test('the registration form explains what is missing', function () {
     $this->post('/register', ['name' => 'A', 'email' => 'a@example.com', 'password' => 'short', 'password_confirmation' => 'short'])
-        ->assertSessionHasErrors(['phone', 'company', 'password']);
+        ->assertSessionHasErrors(['phone', 'password']);
 });
 
 test('the Linux command downloads without a browser and stops working when changed or old', function () {

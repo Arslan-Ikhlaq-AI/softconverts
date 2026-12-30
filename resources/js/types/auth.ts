@@ -6,6 +6,8 @@ export type User = {
     company?: string | null;
     /** Admins are the SoftConverts team. Everybody else is a customer. */
     is_admin?: boolean;
+    /** False for a customer who has only ever used Google. */
+    has_password?: boolean;
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;

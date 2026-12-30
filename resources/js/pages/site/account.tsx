@@ -7,6 +7,7 @@ import PillLink from '@/components/site/pill-link';
 import { findApp, platforms } from '@/data/apps';
 import { formatDateTime, timeAgo } from '@/lib/dates';
 import { apps, logout } from '@/routes';
+import { edit as editDetails } from '@/routes/account/details';
 import { show } from '@/routes/apps';
 import { edit as editPassword } from '@/routes/security';
 import type { AppDownload, Licence, LicenceDevice } from '@/types';
@@ -200,14 +201,26 @@ export default function Account({ licences, downloads }: Props) {
                             </div>
                         ))}
                     </dl>
-                    <PillLink
-                        href={editPassword().url}
-                        variant="outline"
-                        size="sm"
-                        className="mt-8"
-                    >
-                        Change password
-                    </PillLink>
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <PillLink
+                            href={editDetails().url}
+                            variant="outline"
+                            size="sm"
+                        >
+                            Change details
+                        </PillLink>
+                        {user.has_password ? (
+                            <PillLink
+                                href={editPassword().url}
+                                variant="outline"
+                                size="sm"
+                            >
+                                Change password
+                            </PillLink>
+                        ) : (
+                            <p>You log in with Google.</p>
+                        )}
+                    </div>
                 </section>
             </div>
         </>

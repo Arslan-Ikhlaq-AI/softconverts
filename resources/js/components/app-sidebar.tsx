@@ -5,6 +5,7 @@ import {
     Inbox,
     KeyRound,
     LayoutGrid,
+    LogIn,
     Mail,
     Package,
     Users,
@@ -26,6 +27,7 @@ import { account, dashboard, downloads, home } from '@/routes';
 import { index as customers } from '@/routes/customers';
 import { edit as emailSettings } from '@/routes/email-settings';
 import { index as enquiries } from '@/routes/enquiries';
+import { edit as googleSettings } from '@/routes/google-settings';
 import { index as licences } from '@/routes/licences';
 import { index as releases } from '@/routes/releases';
 import type { NavItem } from '@/types';
@@ -110,6 +112,11 @@ export function AppSidebar() {
                                     title: 'Email settings',
                                     href: emailSettings(),
                                     icon: Mail,
+                                },
+                                {
+                                    title: 'Google login',
+                                    href: googleSettings(),
+                                    icon: LogIn,
                                 },
                             ]}
                         />

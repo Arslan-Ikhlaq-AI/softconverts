@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import GoogleButton from '@/components/google-button';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -13,7 +14,8 @@ const fields = [
     { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name' },
     {
         name: 'company',
-        label: 'Shop or company name',
+        label: 'Shop or company name (optional)',
+        required: false,
         type: 'text',
         autoComplete: 'organization',
     },
@@ -31,10 +33,11 @@ const fields = [
     },
 ];
 
-export default function Register() {
+export default function Register({ google }: { google: boolean }) {
     return (
         <>
             <Head title="Create an account" />
+            {google && <GoogleButton divider />}
             <Form
                 {...store.form()}
                 resetOnError={['password', 'password_confirmation']}
